@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "onetoolspace": {
+      "feed": {
+        ".read": true,
+        "$id": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['n','t','ts'])",
+          "n": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20" },
+          "t": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{2,20}$/)" },
+          "ts": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      },
+      "users": {
+        "$uid": {
+          ".write": "newData.exists()",
+          ".validate": "newData.hasChildren(['name','at'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20" },
+          "at": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
