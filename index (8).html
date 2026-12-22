@@ -1,0 +1,1723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Tool Space</title>
+<meta name="description" content="PDF, photo, text, security and study tools in one place. By Raj_op_360.">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230071e3'/><path fill='white' d='M6 6h5v5H6zM13 6h5v5h-5zM6 13h5v5H6zM13 13h5v5h-5z'/></svg>">
+<style>
+:root{--bg:#f5f5f7;--surface:#fff;--surface2:#f2f2f5;--fill:rgba(118,118,128,.12);--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.08);--accent:#0071e3;--accent-soft:rgba(0,113,227,.1);--ok:#248a3d;--bad:#d70015;--glass:rgba(255,255,255,.68);--edge:rgba(255,255,255,.7);
+--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);--float:0 2px 6px rgba(0,0,0,.08),0 18px 50px rgba(0,0,0,.16);--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.45,.5,1);color-scheme:light}
+:root[data-theme=dark]{--bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--fill:rgba(118,118,128,.26);--ink:#f5f5f7;--mute:#98989f;--line:rgba(255,255,255,.1);--accent:#0a84ff;--accent-soft:rgba(10,132,255,.2);--ok:#30d158;--bad:#ff6961;--glass:rgba(30,30,32,.66);--edge:rgba(255,255,255,.12);--shadow:none;--float:0 18px 50px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--accent);text-decoration:none}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--edge),var(--float)}
+/* app icons */
+.ic{display:grid;place-items:center;flex:none;border-radius:23%;color:#fff;position:relative;background:linear-gradient(165deg,color-mix(in srgb,var(--c,#0071e3),#fff 32%),var(--c,#0071e3) 55%,color-mix(in srgb,var(--c,#0071e3),#000 14%));box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(0,0,0,.18),0 4px 10px color-mix(in srgb,var(--c,#0071e3) 26%,transparent);font-weight:700;font-style:normal}
+.ic svg{width:56%;height:56%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+
+/* live island */
+.island{display:flex;align-items:center;gap:10px;height:40px;min-width:0;max-width:100%;padding:0 16px 0 7px;border-radius:99px;background:#000;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.1);font-size:13px;overflow:hidden;text-align:left}
+.island .av{width:28px;height:28px;font-size:13px}
+.island-text{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;animation:roll .5s var(--ease)}
+.island-text b{font-weight:600}.island-text span{color:rgba(255,255,255,.72)}
+.island .dot{width:7px;height:7px;border-radius:9px;background:#8e8e93;flex:none}.island.live .dot{background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.25);animation:pulse 2s infinite}
+@keyframes roll{from{transform:translateY(22px);opacity:0}}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(48,209,88,0)}}
+.av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:600;flex:none;width:38px;height:38px}
+
+/* grouped list */
+.list-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.cell{display:flex;align-items:center;gap:13px;width:100%;min-height:56px;padding:10px 16px;text-align:left;color:var(--ink);position:relative;transition:background .15s}
+.cell:active{background:var(--fill)}.cell+.cell::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:var(--line)}
+.cell .ic{width:33px;height:33px}
+.cell>span:not(.ic,.av){flex:1;min-width:0}.cell b{display:block;font-weight:500;font-size:16px}.cell small{display:block;color:var(--mute);font-size:13px}
+.cell>em{font-style:normal;color:var(--mute);font-size:13px;flex:none}
+.sec-title{font-size:21px;font-weight:700;letter-spacing:-.022em;margin:30px 4px 12px}
+
+/* studio app cards */
+.feature{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;min-height:178px;padding:18px;border-radius:26px;color:#fff;background:linear-gradient(155deg,color-mix(in srgb,var(--c),#fff 22%),var(--c) 45%,color-mix(in srgb,var(--c),#000 45%));box-shadow:0 14px 34px color-mix(in srgb,var(--c) 30%,transparent),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .45s var(--spring)}
+.feature>svg{position:absolute;right:-18px;top:-12px;width:132px;height:132px;stroke-width:1;opacity:.32;transition:transform .6s var(--spring)}
+.feature:hover{transform:translateY(-4px)}.feature:hover>svg{transform:rotate(-8deg) scale(1.1)}.feature:active{transform:scale(.97)}
+.feature b{font-size:21px;letter-spacing:-.02em;line-height:1.2}.feature small{font-size:13px;opacity:.88;line-height:1.35;margin-top:3px}
+
+/* tool page */
+.tool-head{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.tool-head .ic{width:64px;height:64px}
+.tool-head h1{margin:0;font-size:28px;letter-spacing:-.028em;line-height:1.12}.tool-head p{margin:4px 0 0;color:var(--mute)}
+.tool-head .pin{margin-left:auto}
+.pin{width:40px;height:40px;border-radius:50%;background:var(--fill);font-size:18px;color:var(--mute);flex:none;transition:transform .3s var(--spring)}.pin.on{color:#ff9f0a}.pin:active{transform:scale(.8)}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.field>label,.field>.lab{display:block;font-size:13px;color:var(--mute);margin:0 4px 7px;font-weight:500}
+.field input:not([type=range],[type=checkbox],[type=color]),.field textarea,.field select{width:100%;min-width:0;background:var(--surface);border:1px solid transparent;border-radius:14px;padding:13px 14px;font-size:16px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.field textarea{resize:vertical;min-height:120px;line-height:1.55}
+.field input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:var(--fill)}
+.field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.3)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.seg{display:flex;flex-wrap:wrap;background:var(--fill);border-radius:12px;padding:2px;gap:2px}
+.seg button{flex:1;padding:8px 10px;border-radius:10px;font-weight:500;font-size:13px;white-space:nowrap;transition:background .3s var(--ease),box-shadow .3s}
+.seg button[aria-pressed=true]{background:var(--surface);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.14)}:root[data-theme=dark] .seg button[aria-pressed=true]{background:#636366}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:15px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;transition:transform .35s var(--spring),opacity .2s,filter .2s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btn.sec{background:var(--accent-soft);color:var(--accent)}.btn.sm{min-height:32px;padding:5px 13px;font-size:13px;border-radius:99px}
+.drop{display:block;width:100%;text-align:center;padding:38px 16px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);border:1.5px dashed transparent;transition:transform .35s var(--spring),border-color .2s}
+.drop::before{content:"+";display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:30px;font-weight:300}
+.drop.over,.drop:hover{border-color:var(--accent)}.drop.over{transform:scale(1.02)}
+.drop b{display:block;font-size:17px;font-weight:600}.drop span{color:var(--mute);font-size:13px}
+.files{display:flex;flex-direction:column;gap:8px}.files:empty{display:none}
+.file{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:9px 9px 9px 14px;box-shadow:var(--shadow)}
+.file>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file small{color:var(--mute);flex:none}
+.file button{width:30px;height:30px;border-radius:50%;background:var(--fill);flex:none}
+.status{display:flex;align-items:center;gap:10px;color:var(--mute);padding:8px 0}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--fill);border-top-color:var(--mute);animation:sp .7s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent);border-radius:16px;padding:14px}
+.out{display:flex;flex-direction:column;gap:14px}
+.out:empty::before{content:attr(data-empty);color:var(--mute);text-align:center;padding:40px 14px;border-radius:22px;background:var(--fill)}
+.kv{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.kv h3{margin:0;padding:14px 16px 4px;font-size:15px}
+.kv>div{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}.kv>div:first-of-type{border-top:0}
+.kv em{font-style:normal;color:var(--mute);flex:none;max-width:42%;font-size:14px}.kv strong{flex:1;text-align:right;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+.big{background:var(--surface);box-shadow:var(--shadow);border-radius:24px;padding:26px 18px;text-align:center;animation:pop .4s var(--ease)}
+.big b{display:block;font-size:clamp(32px,8vw,50px);font-weight:700;letter-spacing:-.035em;line-height:1.12;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.big span{color:var(--mute)}
+.pre{background:var(--surface);box-shadow:var(--shadow);border-radius:18px;padding:14px;margin:0;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.pre .add{background:color-mix(in srgb,var(--ok) 18%,transparent)}.pre .del{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.preview{max-width:100%;border-radius:18px;display:block;margin:0 auto;box-shadow:var(--shadow)}
+.note{font-size:13px;color:var(--mute);margin:0 4px}
+.crop{position:relative;display:inline-block;max-width:100%;touch-action:none;user-select:none;line-height:0;overflow:hidden;border-radius:14px}.crop img{max-width:100%;max-height:46vh}
+.crop .box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px rgba(0,0,0,.55);cursor:move}.crop .box i{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;background:#fff;border-radius:12px 0 0 0;cursor:nwse-resize}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.pages figure{margin:0;background:var(--surface);border-radius:14px;padding:7px;text-align:center;box-shadow:var(--shadow)}.pages img{width:100%;border-radius:8px;background:#fff}.pages button{padding:3px 8px;border-radius:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:360px;margin:0 auto;width:100%}
+.keys button{aspect-ratio:1;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);font-size:28px;transition:transform .25s var(--spring),filter .15s}.keys button:active{transform:scale(.9);filter:brightness(1.3)}
+.keys .fn{background:var(--fill)}.keys .op{background:#ff9f0a;color:#fff}
+.pad{width:100%;height:220px;background:#fff;border-radius:20px;box-shadow:var(--shadow);touch-action:none;cursor:crosshair}
+.todo{display:flex;align-items:center;gap:12px}.todo input{width:22px;height:22px;accent-color:var(--accent)}.todo input:checked+span{text-decoration:line-through;color:var(--mute)}
+
+/* overlays */
+.veil{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;animation:fade .25s}
+.sheet{width:min(440px,100%);max-height:88vh;overflow:auto;border-radius:32px;padding:26px 22px 22px;animation:up .5s var(--ease)}
+.sheet h2{margin:0 0 6px;letter-spacing:-.025em;font-size:25px}.sheet p{color:var(--mute);margin:0 0 16px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes pop{from{transform:scale(.96);opacity:0}}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%) scale(.9);z-index:80;background:#000;color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;font-size:13px;transition:transform .5s var(--spring),opacity .3s;opacity:0;pointer-events:none;max-width:90vw;box-shadow:var(--float)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dragveil{pointer-events:none;border:3px dashed var(--accent);position:fixed;inset:10px;border-radius:30px;z-index:70;display:grid;place-items:center;font-size:24px;font-weight:700}
+.result-row{display:flex;gap:13px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:16px}
+.result-row .ic{width:40px;height:40px}.result-row span:not(.ic){min-width:0;flex:1}.result-row b{display:block;font-weight:600}.result-row small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-row[aria-selected=true]{background:var(--accent-soft)}
+.empty{color:var(--mute);text-align:center;padding:30px 20px}
+.search-box .bar input{width:100%;height:50px;padding:0 18px;font-size:17px;border-radius:99px;background:var(--fill);border:0;outline:none}
+.appframe{border:0;width:100%;height:100%;display:block;background:var(--surface)}
+.appbar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-width:0 0 1px;box-shadow:none}
+.appbar b{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.appview{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg);animation:up .45s var(--ease)}.appview>.wrap{flex:1;min-height:0}
+
+/* support */
+.hero-card{border-radius:30px;padding:30px 22px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#ff7ab8,transparent 60%),radial-gradient(100% 100% at 100% 0%,#ffa94d,transparent 55%),linear-gradient(160deg,#7b4dff,#31127a);box-shadow:0 20px 50px rgba(110,60,230,.35),inset 0 1px 1px rgba(255,255,255,.4)}
+.hero-card .heart{font-size:54px;line-height:1;display:inline-block;animation:beat 1.8s infinite}@keyframes beat{10%,30%{transform:scale(1.16)}20%,40%{transform:scale(1)}}
+.hero-card h2{margin:12px 0 6px;font-size:27px;letter-spacing:-.025em}.hero-card p{margin:0 auto 20px;max-width:34ch;opacity:.9}
+.hero-card .btn{background:#fff;color:#31127a;width:100%;max-width:320px}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+::view-transition-group(hero){animation-duration:.45s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+<style>
+[data-ui=phone] body{background:var(--bg)}
+[data-ui=phone] #home,[data-ui=phone] #tool{max-width:640px;margin:0 auto;padding:0 18px calc(120px + env(safe-area-inset-bottom,0px))}
+[data-ui=phone] .top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+[data-ui=phone] .island-wrap{display:flex;justify-content:center;margin-bottom:18px}
+[data-ui=phone] .date{color:var(--mute);font-weight:600;font-size:13px;margin:0}
+[data-ui=phone] .top h1{font-size:33px;letter-spacing:-.035em;margin:2px 0 0;line-height:1.12}
+[data-ui=phone] .features{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:20px -18px 0;padding:0 18px 22px;scroll-padding:18px}
+[data-ui=phone] .feature{flex:0 0 74%;scroll-snap-align:start}
+[data-ui=phone] .quick{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:4px 18px}
+[data-ui=phone] .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px;background:var(--surface);border-radius:28px;padding:20px 10px;box-shadow:var(--shadow)}
+[data-ui=phone] .app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;line-height:1.22;text-align:center;font-weight:500;transition:transform .3s var(--spring);-webkit-touch-callout:none;user-select:none}
+[data-ui=phone] .app .ic{width:60px;height:60px}[data-ui=phone] .app:active{transform:scale(.86)}
+[data-ui=phone] .quick .app{flex:0 0 68px}
+[data-ui=phone] .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:min(400px,calc(100% - 28px));display:flex;padding:5px;border-radius:99px}
+[data-ui=phone] .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;border-radius:99px;font-size:10.5px;font-weight:600;transition:background .35s var(--ease)}
+[data-ui=phone] .tabbar svg{width:23px;height:23px}
+[data-ui=phone] .tabbar button[aria-current=true]{color:var(--accent);background:var(--fill)}
+[data-ui=phone] .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;margin:0 -18px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(var(--bg) 60%,transparent)}
+[data-ui=phone] .nav button{height:40px;padding:0 17px;border-radius:99px;color:var(--accent);font-weight:600}
+[data-ui=phone] .work{display:flex;flex-direction:column;gap:18px}
+[data-ui=phone] .search-veil{place-items:stretch;padding:0}
+[data-ui=phone] .search-box{display:flex;flex-direction:column;height:100dvh;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0}
+[data-ui=phone] .search-box .list{flex:1;overflow:auto}[data-ui=phone] .search-box .bar{order:2;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+[data-ui=phone] .veil:not(.search-veil){place-items:end center;padding:8px}
+</style>
+<style>
+[data-ui=desk] body{background:radial-gradient(900px 500px at 75% -10%,rgba(120,100,255,.1),transparent),radial-gradient(800px 500px at 20% 0%,rgba(0,140,255,.09),transparent),var(--bg);background-attachment:fixed}
+[data-ui=desk] #root{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+[data-ui=desk] aside{position:sticky;top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px;border-radius:24px;overflow:auto;padding:18px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 1px 0 var(--edge),var(--shadow)}
+[data-ui=desk] aside .brand{font-size:19px;font-weight:700;letter-spacing:-.025em;padding:0 10px 14px;text-align:left}
+[data-ui=desk] aside .nl{display:flex;flex:none;align-items:center;gap:11px;height:36px;padding:0 10px;border-radius:11px;text-align:left;color:var(--ink);font-weight:500;transition:background .2s}
+[data-ui=desk] aside .nl:hover{background:var(--fill)}[data-ui=desk] aside .nl[aria-current=true]{background:var(--fill);font-weight:600}
+[data-ui=desk] aside .nl .ic{width:23px;height:23px;box-shadow:none}
+[data-ui=desk] aside .nl small{margin-left:auto;color:var(--mute)}
+[data-ui=desk] aside h4{margin:16px 10px 4px;font-size:12px;color:var(--mute);font-weight:600}
+[data-ui=desk] main{padding:0 36px 70px;min-width:0}
+[data-ui=desk] .bar-top{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:14px 0;background:linear-gradient(var(--bg) 40%,transparent)}
+[data-ui=desk] .bar-top .island{max-width:520px}
+[data-ui=desk] .bar-top .search-btn{justify-self:end;display:flex;gap:10px;align-items:center;height:40px;width:230px;padding:0 10px 0 16px;border-radius:99px;color:var(--mute)}
+[data-ui=desk] .search-btn kbd{margin-left:auto;font:600 11px inherit;background:var(--fill);border-radius:7px;padding:4px 7px}
+[data-ui=desk] #home,[data-ui=desk] #tool{max-width:1120px;margin:0 auto}
+[data-ui=desk] .date{color:var(--mute);font-weight:600;margin:22px 4px 0}
+[data-ui=desk] .greet{font-size:44px;letter-spacing:-.04em;margin:0 4px 24px;line-height:1.1}
+[data-ui=desk] .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1180px){[data-ui=desk] .features{grid-template-columns:repeat(2,1fr)}[data-ui=desk] .bar-top{grid-template-columns:0 minmax(0,1fr) auto}[data-ui=desk] .bar-top .search-btn{width:170px}}
+[data-ui=desk] .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 6px;background:var(--surface);border-radius:28px;padding:24px 14px;box-shadow:var(--shadow)}
+[data-ui=desk] .app{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;font-size:12.5px;font-weight:500;line-height:1.25}
+[data-ui=desk] .app .ic{width:62px;height:62px;transition:transform .4s var(--spring)}
+[data-ui=desk] .app:hover .ic{transform:scale(1.12) translateY(-3px)}[data-ui=desk] .app:active .ic{transform:scale(.94)}
+[data-ui=desk] .app em{position:absolute;top:-8px;right:14px;font-style:normal;color:#ff9f0a;opacity:0;font-size:17px}[data-ui=desk] .app:hover em,[data-ui=desk] .app em.on{opacity:1}
+[data-ui=desk] .nav,[data-ui=desk] .tabbar{display:none}
+[data-ui=desk] #tool{padding-top:16px}
+[data-ui=desk] .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+[data-ui=desk] .narrow{max-width:640px;margin:0 auto}
+[data-ui=desk] .search-veil{place-items:start center;padding-top:10vh}
+[data-ui=desk] .search-box{width:min(640px,100%);border-radius:28px;padding:14px;animation:pop .3s var(--ease)}
+[data-ui=desk] .search-box .list{max-height:58vh;overflow:auto;margin-top:8px}
+[data-ui=desk] .appview{left:284px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>Please turn on JavaScript to use One Tool Space.</noscript>
+<script>
+// Change these in one place.
+window.CONFIG = {
+  firebaseURL: 'https://worldchat-b2ee9-default-rtdb.firebaseio.com', // leave '' to switch live activity off
+  firebasePath: 'onetoolspace',   // everything is kept under this node, apart from your other app's data
+  creator: 'Raj_op_360',
+  instagram: 'https://www.instagram.com/raj_op_360/',
+  support: 'https://razorpay.me/@dopemy'
+};
+</script>
+<script>
+window.ICONS = {
+  metadata:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
+  img2pdf:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
+  imgedit:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>',
+  pdf2img:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="1.5"/><path d="M8 18l3-3 2 2 3-4 2 3"/></svg>',
+  pdfmerge:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h5l5 5v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M13 2v5h5"/><path d="M9 15h6M9 12h6"/></svg>',
+  pdfsplit:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4z"/><path d="M13 4h7v16h-7z" stroke-dasharray="3 3"/></svg>',
+  pdfrotate:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
+  pdf2ppt:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  ppt2pdf:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+  qrgen:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h3M21 14v3"/></svg>',
+  palette:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="8" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="14.5" r="1.2" fill="currentColor"/></svg>',
+  hashcheck:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  wordcount:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  stego:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>',
+  ela:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a9 9 0 1 0 9 9h-9V2z"/><path d="M14 2.4A9 9 0 0 1 20.6 9H14V2.4z"/></svg>',
+  jpegquality:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 3 4 5-8"/></svg>',
+  colorblind:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/></svg>',
+  filecrypt:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>',
+  qrscan:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4a1 1 0 0 1 1-1h3M3 17v3a1 1 0 0 0 1 1h3M21 7V4a1 1 0 0 0-1-1h-3M21 17v3a1 1 0 0 1-1 1h-3"/><path d="M7 12h10"/></svg>',
+  casetext:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h6a4 4 0 0 1 0 8H4M10 12h6a4 4 0 0 1 0 8H4"/></svg>',
+  encodetext:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
+  jsonfmt:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>',
+  diff:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>',
+  pwgen:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3M8 15a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>',
+  pwstrength:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  agecalc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  emicalc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>',
+  unitconv:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5M12 22V12"/></svg>',
+  imgb64:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M15 5h6M15 9h6M13 15h8M13 19h8"/></svg>',
+  favicon:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg>',
+  currency:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V9a4 4 0 0 1 4-4h6M17 3v12a4 4 0 0 1-4 4H7M17 15l4 4-4 4M7 5L3 9l4 4"/></svg>',
+  ifsclookup:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-4 7 4M4 10v11M20 10v11M9 14v3M15 14v3"/></svg>',
+  pincodelookup:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  weatherlookup:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 2.3A4 4 0 0 0 6.5 19h11z"/></svg>',
+  dictionary:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  dictionary:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  cryptoprice:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 8.5h3.2a1.8 1.8 0 0 1 0 3.5H9.5m0 0h3.7a1.8 1.8 0 0 1 0 3.5H9.5m0-7V8m0 8.5V17"/></svg>',
+};
+</script>
+<script>
+/* Tool registry + the small UI kit every tool is built with.
+   Add a tool:  tool('my-id', {name, cat, icon, desc, kw, run(t){ ... }})  */
+'use strict';
+window.CATS = {
+  apps:{name:'Studio apps', c:'var(--c-app)'},
+  pdf:{name:'PDF', c:'var(--c-pdf)'},
+  image:{name:'Images', c:'var(--c-image)'},
+  text:{name:'Text and code', c:'var(--c-text)'},
+  secure:{name:'Security', c:'var(--c-secure)'},
+  calc:{name:'Calculators', c:'var(--c-calc)'},
+  live:{name:'Live lookups', c:'var(--c-live)'}
+};
+window.TOOLS = {};
+window.tool = (id, def) => { TOOLS[id] = Object.assign({id}, def); };
+
+const $ = (s, r=document) => r.querySelector(s);
+function el(tag, props={}, ...kids){
+  const n = document.createElement(tag);
+  for(const [k,v] of Object.entries(props)){
+    if(v == null) continue;
+    if(k === 'class') n.className = v;
+    else if(k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if(k === 'html') n.innerHTML = v;            // only for our own static markup
+    else if(k in n && k !== 'list') n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  n.append(...kids.flat().filter(x => x != null && x !== false));
+  return n;
+}
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg){
+  let t = $('.toast'); if(!t){ t = el('div',{class:'toast',role:'status'}); document.body.append(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const a = el('textarea',{value:text}); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('Copied');
+}
+function save(blob, name){
+  const a = el('a',{href:URL.createObjectURL(blob), download:name});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
+  toast('Downloaded ' + name);
+}
+const size = b => b < 1024 ? b+' B' : b < 1048576 ? (b/1024).toFixed(1)+' KB' : (b/1048576).toFixed(2)+' MB';
+const baseName = f => f.name.replace(/\.[^.]+$/,'');
+
+/* Libraries load only when a tool needs them, so the home screen opens instantly. */
+const CDN = 'https://cdn.jsdelivr.net/';
+const LIBS = {
+  exifr:'npm/exifr@7.1.3/dist/full.umd.js', jspdf:'npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+  jszip:'npm/jszip@3.10.1/dist/jszip.min.js', pdfjs:'npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js',
+  pptx:'gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', pdflib:'npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+  qr:'npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js', jsqr:'npm/jsqr@1.4.0/dist/jsQR.js'
+};
+const loaded = {};
+function need(...names){
+  return Promise.all(names.map(n => loaded[n] || (loaded[n] = new Promise((res, rej) => {
+    const s = el('script',{src:CDN+LIBS[n]});
+    s.onload = () => { if(n==='pdfjs') pdfjsLib.GlobalWorkerOptions.workerSrc = CDN+'npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js'; res(); };
+    s.onerror = () => { delete loaded[n]; s.remove(); rej(new Error('A helper library did not load. Check your internet and try again.')); };
+    document.head.append(s);
+  }))));
+}
+async function getJSON(url){
+  let r;
+  try{ r = await fetch(url, {signal: AbortSignal.timeout(12000)}); }
+  catch(e){ throw new Error('Could not reach the service. Check your internet and try again.'); }
+  if(r.status === 404) return null;
+  if(!r.ok) throw new Error('The service is busy right now (' + r.status + '). Try again in a minute.');
+  return r.json();
+}
+const loadImage = src => new Promise((res, rej) => {
+  const img = new Image(), url = typeof src === 'string' ? src : URL.createObjectURL(src);
+  img.onload = () => { if(typeof src !== 'string') URL.revokeObjectURL(url); res(img); };
+  img.onerror = () => rej(new Error('This image could not be opened.'));
+  img.src = url;
+});
+function canvasOf(w, h){ const c = el('canvas'); c.width = w; c.height = h; return c; }
+const toBlob = (c, type='image/png', q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('This image is too large for your browser.')), type, q));
+
+/* ---------- the kit handed to a tool ---------- */
+function kit(def, host){
+  const input = el('div',{class:'stack'});
+  const out = el('div',{class:'out', 'aria-live':'polite', 'data-empty': def.empty || 'Your result appears here.'});
+  host.append(el('div',{class:'work'}, input, out));
+  let seq = 0;
+  const t = {
+    input, out, files:[], alive:true, cleanup:[],
+    add(...n){ input.append(...n); return n[0]; },
+    field(label, control){ const w = el('div',{class:'field'}); if(label) w.append(el('label',{}, label)); w.append(control); if(!control.id){ control.id='f'+Math.random().toString(36).slice(2,8); } if(label) w.firstChild.htmlFor = control.id; input.append(w); return control; },
+    text(label, opts={}){ return t.field(label, el('input', Object.assign({type:'text', autocomplete:'off'}, opts))); },
+    num(label, value, opts={}){ return t.field(label, el('input', Object.assign({type:'number', value, inputMode:'decimal'}, opts))); },
+    area(label, opts={}){ return t.field(label, el('textarea', Object.assign({rows:6, spellcheck:false}, opts))); },
+    select(label, options, value){ const s = el('select', {}, options.map(o => { const [v,l] = Array.isArray(o) ? o : [o,o]; return el('option',{value:v}, l); })); if(value != null) s.value = value; return t.field(label, s); },
+    range(label, min, max, value, unit=''){
+      const r = el('input',{type:'range', min, max, value});
+      t.field(label, r); const lab = r.parentNode.firstChild;
+      const show = () => lab.textContent = `${label}: ${r.value}${unit}`; r.addEventListener('input', show); show(); return r;
+    },
+    seg(label, options, value, onchange){
+      const box = el('div',{class:'seg', role:'group', 'aria-label':label});
+      box.value = value ?? (Array.isArray(options[0]) ? options[0][0] : options[0]);
+      options.forEach(o => { const [v,l] = Array.isArray(o) ? o : [o,o];
+        box.append(el('button',{type:'button', 'aria-pressed':String(v===box.value), onclick:e => {
+          box.value = v; [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b===e.currentTarget)));
+          onchange && onchange(v); box.dispatchEvent(new Event('change',{bubbles:true}));
+        }}, l)); });
+      const w = el('div',{class:'field'}, label ? el('span',{class:'lab'}, label) : null, box);
+      input.append(w); box.wrap = w; return box;
+    },
+    note(text){ return t.add(el('p',{class:'note'}, text)); },
+    button(label, fn, cls='btn'){ return t.add(el('button',{type:'button', class:cls, onclick:fn}, label)); },
+
+    /* file picker: stays on screen after a result, so there is nothing to "start over" */
+    drop({accept='', multiple=false, label, onchange}){
+      const pick = el('input',{type:'file', accept, multiple, hidden:true});
+      const zone = el('button',{type:'button', class:'drop', onclick:()=>pick.click()});
+      const list = el('div',{class:'files'});
+      const draw = () => {
+        zone.replaceChildren(el('b',{}, t.files.length ? (multiple ? 'Add more files' : 'Change file') : label || (multiple?'Choose files':'Choose a file')), el('span',{}, 'or drag it here, or paste'));
+        list.replaceChildren(...t.files.map((f,i) => el('div',{class:'file'}, el('span',{}, f.name), el('small',{}, size(f.size)),
+          multiple && i ? el('button',{type:'button','aria-label':'Move up', onclick:()=>{ [t.files[i-1],t.files[i]]=[t.files[i],t.files[i-1]]; changed(); }}, '↑') : null,
+          el('button',{type:'button','aria-label':'Remove', onclick:()=>{ t.files.splice(i,1); changed(); }}, '✕'))));
+      };
+      const changed = () => { draw(); out.replaceChildren(); onchange && onchange(t.files); };
+      const ok = f => !accept || accept.split(',').some(a => { a=a.trim(); return a[0]==='.' ? f.name.toLowerCase().endsWith(a) : a.endsWith('/*') ? f.type.startsWith(a.slice(0,-1)) : f.type===a; });
+      t.addFiles = fs => {
+        const good = [...fs].filter(ok);
+        if(!good.length){ toast('That file type does not work here'); return; }
+        t.files = multiple ? t.files.concat(good) : [good[0]]; changed();
+      };
+      pick.onchange = () => { if(pick.files.length) t.addFiles(pick.files); pick.value=''; };
+      zone.ondragover = e => { e.preventDefault(); zone.classList.add('over'); };
+      zone.ondragleave = () => zone.classList.remove('over');
+      zone.ondrop = e => { e.preventDefault(); e.stopPropagation(); zone.classList.remove('over'); t.addFiles(e.dataTransfer.files); };
+      draw(); t.add(zone, pick, list);
+    },
+
+    /* output */
+    show(...n){ out.replaceChildren(...n.flat().filter(Boolean)); },
+    kv(rows, title){
+      return el('div',{class:'kv'}, title ? el('h3',{}, title) : null, rows.filter(r=>r[1]!=null && r[1]!=='').map(([k,v]) =>
+        el('div',{}, el('em',{}, k), el('strong',{}, String(v)), el('button',{type:'button', class:'btn sec sm', onclick:()=>copy(String(v))}, 'Copy'))));
+    },
+    big(value, label){ return el('div',{class:'big'}, el('b',{}, value), el('span',{}, label||'')); },
+    pre(text){ return el('pre',{class:'pre'}, text); },
+    textOut(text, filename){ return [t.pre(text), el('div',{class:'row'}, el('button',{class:'btn', onclick:()=>copy(text)}, 'Copy'), filename ? el('button',{class:'btn sec', onclick:()=>save(new Blob([text]), filename)}, 'Download') : null)]; },
+    download(blob, name, label){ return el('button',{type:'button', class:'btn', onclick:()=>{ save(blob,name); t.done(); }}, label || `Download ${name} (${size(blob.size)})`); },
+    img(blob){ const u = URL.createObjectURL(blob); t.cleanup.push(()=>URL.revokeObjectURL(u)); return el('img',{class:'preview', src:u, alt:'Preview'}); },
+    status(msg){ out.replaceChildren(el('div',{class:'status'}, el('i',{class:'spin'}), el('span',{}, msg))); },
+    done(){ window.Social && Social.activity(def.id); },
+
+    /* run fn and show what it returns; stale or failed runs never overwrite newer ones */
+    async go(fn, {busy='Working…', share=true}={}){
+      const me = ++seq;
+      const wait = setTimeout(()=>{ if(me===seq) t.status(busy); }, 120);
+      try{
+        const res = await fn();
+        if(me !== seq || !t.alive) return;
+        if(res){ t.show(res); if(share) t.done(); }
+      }catch(e){
+        if(me === seq) t.show(el('div',{class:'err', role:'alert'}, e.message || 'That did not work. Try a different file.'));
+      }finally{ clearTimeout(wait); }
+    },
+    /* a primary button that only works when ready() is true */
+    action(label, fn, ready){
+      const b = t.button(label, async () => { b.disabled = true; await t.go(fn); b.disabled = ready ? !ready() : false; });
+      t.refresh = () => b.disabled = ready ? !ready() : false;
+      input.addEventListener('input', t.refresh); input.addEventListener('change', t.refresh); t.refresh();
+      return b;
+    },
+    /* result updates while you type */
+    live(fn, delay=150){
+      let timer, shared = false;
+      const run = () => { clearTimeout(timer); timer = setTimeout(async () => { await t.go(fn, {share:false}); }, delay); };
+      const touched = () => { run(); if(!shared){ shared = true; setTimeout(()=>{ if(t.alive && out.children.length && !$('.err',out)) t.done(); }, 2500); } };
+      input.addEventListener('input', touched); input.addEventListener('change', touched); run();
+      return run;
+    }
+  };
+  return t;
+}
+</script>
+<script>
+'use strict';
+(() => {
+const pdfOnly = 'application/pdf,.pdf';
+const needFile = t => () => t.files.length > 0;
+const asPdf = bytes => new Blob([bytes], {type:'application/pdf'});
+const openLib = async f => { await need('pdflib');
+  try{ return await PDFLib.PDFDocument.load(await f.arrayBuffer()); }
+  catch(e){ throw new Error(/encrypt/i.test(e.message) ? 'This PDF is password-locked. Remove the lock first.' : 'This PDF could not be read. It may be damaged.'); } };
+const openJs = async f => { await need('pdfjs');
+  try{ return await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise; }
+  catch(e){ throw new Error(e.name==='PasswordException' ? 'This PDF is password-locked. Remove the lock first.' : 'This PDF could not be read.'); } };
+async function renderPage(pdf, n, scale){
+  const page = await pdf.getPage(n), v = page.getViewport({scale}), c = canvasOf(v.width, v.height);
+  await page.render({canvasContext:c.getContext('2d'), viewport:v}).promise;
+  return c;
+}
+/* "1-3, 5, 8-" -> zero based page indexes */
+window.parsePages = (str, count) => {
+  if(!str.trim()) return [...Array(count).keys()];
+  const res = [];
+  for(const part of str.split(',')){
+    const m = part.trim().match(/^(\d*)\s*(-?)\s*(\d*)$/);
+    if(!m || (!m[1] && !m[3])) throw new Error(`"${part.trim()}" is not a page or range. Try 1-3, 5.`);
+    const a = +(m[1] || 1), b = m[2] ? +(m[3] || count) : a;
+    if(a < 1 || b > count || a > b) throw new Error(`This PDF has ${count} pages. Check "${part.trim()}".`);
+    for(let i=a; i<=b; i++) res.push(i-1);
+  }
+  return res;
+};
+
+tool('img2pdf', {cat:'pdf', name:'Images to PDF', icon:'img2pdf', desc:'Turn photos into one tidy PDF', kw:'photo jpg png se pdf banao convert',
+ run(t){
+  t.drop({accept:'image/*', multiple:true, label:'Choose photos', onchange:()=>t.refresh()});
+  const page = t.seg('Page size', [['fit','Same as photo'],['a4','A4']], 'fit');
+  const margin = t.range('Margin', 0, 60, 0, ' pt');
+  t.action('Make PDF', async () => {
+    await need('jspdf');
+    const {jsPDF} = jspdf; let doc;
+    for(const f of t.files){
+      const img = await loadImage(f), c = canvasOf(img.naturalWidth, img.naturalHeight), x = c.getContext('2d');
+      const png = f.type === 'image/png';
+      if(!png){ x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); }
+      x.drawImage(img,0,0);
+      const data = c.toDataURL(png?'image/png':'image/jpeg', .92), m = +margin.value;
+      let W = c.width*.75 + m*2, H = c.height*.75 + m*2;
+      if(page.value==='a4'){ [W,H] = c.width > c.height ? [841.89,595.28] : [595.28,841.89]; }
+      const o = W > H ? 'l' : 'p';
+      doc ? doc.addPage([W,H], o) : doc = new jsPDF({unit:'pt', format:[W,H], orientation:o});
+      const s = Math.min((W-m*2)/c.width, (H-m*2)/c.height), w = c.width*s, h = c.height*s;
+      doc.addImage(data, png?'PNG':'JPEG', (W-w)/2, (H-h)/2, w, h);
+    }
+    const blob = doc.output('blob');
+    return t.download(blob, (t.files.length===1 ? baseName(t.files[0]) : 'photos') + '.pdf');
+  }, needFile(t));
+ }});
+
+tool('pdfmerge', {cat:'pdf', name:'Merge PDFs', icon:'pdfmerge', desc:'Join several PDFs, in your order', kw:'combine jodo join',
+ run(t){
+  t.drop({accept:pdfOnly, multiple:true, label:'Choose two or more PDFs', onchange:()=>t.refresh()});
+  t.note('Use the arrows to change the order.');
+  t.action('Merge PDFs', async () => {
+    await need('pdflib');
+    const out = await PDFLib.PDFDocument.create();
+    for(const f of t.files){ const src = await openLib(f); (await out.copyPages(src, src.getPageIndices())).forEach(p=>out.addPage(p)); }
+    return t.download(asPdf(await out.save()), 'merged.pdf');
+  }, () => t.files.length > 1);
+ }});
+
+tool('pdfpages', {cat:'pdf', name:'Arrange PDF Pages', icon:'pdfsplit', desc:'Reorder or delete pages visually', kw:'organise delete remove page hatao reorder', isNew:true,
+ run(t){
+  let order = [], thumbs = [], file;
+  const grid = el('div',{class:'pages'});
+  const draw = () => { grid.replaceChildren(...order.map((p,i) => el('figure',{},
+    el('img',{src:thumbs[p], alt:'Page '+(p+1)}),
+    el('button',{'aria-label':'Move earlier', onclick:()=>{ if(i){ [order[i-1],order[i]]=[order[i],order[i-1]]; draw(); } }}, '←'),
+    el('button',{'aria-label':'Delete page', onclick:()=>{ order.splice(i,1); draw(); }}, '✕'),
+    el('button',{'aria-label':'Move later', onclick:()=>{ if(i<order.length-1){ [order[i+1],order[i]]=[order[i],order[i+1]]; draw(); } }}, '→')))); t.refresh(); };
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange: async files => {
+    file = files[0]; order=[]; thumbs=[]; grid.replaceChildren(); t.refresh();
+    if(!file) return;
+    const mine = file;
+    await t.go(async () => {
+      const pdf = await openJs(mine);
+      for(let p=1; p<=pdf.numPages; p++){ if(mine!==file) return; thumbs.push((await renderPage(pdf,p,.3)).toDataURL('image/jpeg',.7)); order.push(p-1); }
+      draw(); t.show();
+    }, {busy:'Reading pages…', share:false});
+  }});
+  t.add(grid);
+  t.action('Save new PDF', async () => {
+    const src = await openLib(file), out = await PDFLib.PDFDocument.create();
+    (await out.copyPages(src, order)).forEach(p=>out.addPage(p));
+    return t.download(asPdf(await out.save()), baseName(file)+'-arranged.pdf');
+  }, () => order.length > 0);
+ }});
+
+tool('pdfsplit', {cat:'pdf', name:'Split PDF', icon:'pdfsplit', desc:'Keep only the pages you need', kw:'extract range alag',
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  const range = t.text('Pages to keep', {placeholder:'e.g. 1-3, 5, 9-'});
+  t.action('Extract pages', async () => {
+    const src = await openLib(t.files[0]), idx = parsePages(range.value, src.getPageCount());
+    const out = await PDFLib.PDFDocument.create();
+    (await out.copyPages(src, idx)).forEach(p=>out.addPage(p));
+    return t.download(asPdf(await out.save()), baseName(t.files[0])+'-pages.pdf');
+  }, () => t.files.length && range.value.trim());
+ }});
+
+tool('pdfrotate', {cat:'pdf', name:'Rotate PDF', icon:'pdfrotate', desc:'Turn all or some pages the right way', kw:'ghumao',
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  const angle = t.seg('Rotate', [[90,'Right'],[180,'Upside down'],[270,'Left']], 90);
+  const range = t.text('Pages (leave empty for all)', {placeholder:'e.g. 2, 4-6'});
+  t.action('Rotate PDF', async () => {
+    const doc = await openLib(t.files[0]), pages = doc.getPages();
+    parsePages(range.value, pages.length).forEach(i => pages[i].setRotation(PDFLib.degrees((pages[i].getRotation().angle + angle.value)%360)));
+    return t.download(asPdf(await doc.save()), baseName(t.files[0])+'-rotated.pdf');
+  }, needFile(t));
+ }});
+
+tool('pdfnumber', {cat:'pdf', name:'Page Numbers and Watermark', icon:'ppt2pdf', desc:'Stamp numbers or your own text', kw:'watermark page number stamp', isNew:true,
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  const nums = t.seg('Page numbers', [['yes','Add'],['no','No']], 'yes');
+  const mark = t.text('Watermark text (optional, English letters)', {placeholder:'e.g. CONFIDENTIAL'});
+  t.action('Stamp PDF', async () => {
+    const doc = await openLib(t.files[0]), font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold), pages = doc.getPages();
+    const text = mark.value.trim();
+    if(/[^\x20-\x7e]/.test(text)) throw new Error('Watermark supports English letters, numbers and symbols only.');
+    pages.forEach((p,i) => {
+      const {width:w, height:h} = p.getSize();
+      if(nums.value==='yes'){ const s = `${i+1} / ${pages.length}`; p.drawText(s, {x:(w-font.widthOfTextAtSize(s,10))/2, y:18, size:10, font}); }
+      if(text){ const sz = Math.min(72, w*1.1/font.widthOfTextAtSize(text,1)), tw = font.widthOfTextAtSize(text,sz), a = Math.PI/4;
+        p.drawText(text, {x:w/2-tw/2*Math.cos(a), y:h/2-tw/2*Math.sin(a), size:sz, font, opacity:.18, rotate:PDFLib.degrees(45)}); }
+    });
+    return t.download(asPdf(await doc.save()), baseName(t.files[0])+'-stamped.pdf');
+  }, () => t.files.length && (nums.value==='yes' || mark.value.trim()));
+ }});
+
+tool('pdf2img', {cat:'pdf', name:'PDF to Images', icon:'pdf2img', desc:'Every page as JPG or PNG', kw:'photo jpg png',
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  const fmt = t.seg('Format', ['JPG','PNG'], 'JPG');
+  const scale = t.seg('Sharpness', [[1.25,'Small'],[2,'Sharp'],[3,'Very sharp']], 2);
+  t.action('Convert to images', async () => {
+    const f = t.files[0], pdf = await openJs(f), ext = fmt.value.toLowerCase(), pages = [];
+    for(let p=1; p<=pdf.numPages; p++){ t.status(`Page ${p} of ${pdf.numPages}`); pages.push(await toBlob(await renderPage(pdf,p,scale.value), ext==='png'?'image/png':'image/jpeg', .9)); }
+    if(pages.length===1) return [t.img(pages[0]), t.download(pages[0], `${baseName(f)}.${ext}`)];
+    await need('jszip'); const zip = new JSZip();
+    pages.forEach((b,i) => zip.file(`page-${String(i+1).padStart(3,'0')}.${ext}`, b));
+    return [t.img(pages[0]), t.download(await zip.generateAsync({type:'blob'}), baseName(f)+'-images.zip')];
+  }, needFile(t));
+ }});
+
+tool('pdftext', {cat:'pdf', name:'PDF to Text', icon:'wordcount', desc:'Copy the text out of a PDF', kw:'extract text nikalo', isNew:true,
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  t.action('Extract text', async () => {
+    const text = await pdfText(t.files[0]);
+    if(!text.trim()) throw new Error('No selectable text found. This looks like a scanned PDF.');
+    return t.textOut(text, baseName(t.files[0])+'.txt');
+  }, needFile(t));
+ }});
+window.pdfText = async f => {
+  const pdf = await openJs(f), res = [];
+  for(let p=1; p<=pdf.numPages; p++){ const c = await (await pdf.getPage(p)).getTextContent(); res.push(c.items.map(i=>i.str + (i.hasEOL?'\n':'')).join('')); }
+  return res.join('\n\n');
+};
+
+tool('pdf2ppt', {cat:'pdf', name:'PDF to PowerPoint', icon:'pdf2ppt', desc:'Each page becomes a slide', kw:'ppt pptx slides',
+ run(t){
+  t.drop({accept:pdfOnly, label:'Choose a PDF', onchange:()=>t.refresh()});
+  t.note('Slides are sharp pictures of each page, so the text is not editable.');
+  t.action('Make slides', async () => {
+    await need('jszip','pptx');
+    const f = t.files[0], pdf = await openJs(f), deck = new PptxGenJS(); let W, H;
+    for(let p=1; p<=pdf.numPages; p++){
+      t.status(`Page ${p} of ${pdf.numPages}`);
+      const c = await renderPage(pdf,p,2);
+      if(!W){ W = 10; H = 10*c.height/c.width; deck.defineLayout({name:'P', width:W, height:H}); deck.layout='P'; }
+      const s = Math.min(W/c.width, H/c.height), w = c.width*s, h = c.height*s;
+      deck.addSlide().addImage({data:c.toDataURL('image/jpeg',.92), x:(W-w)/2, y:(H-h)/2, w, h});
+    }
+    return t.download(await deck.write({outputType:'blob'}), baseName(f)+'.pptx');
+  }, needFile(t));
+ }});
+
+tool('ppt2pdf', {cat:'pdf', name:'PowerPoint to PDF', icon:'ppt2pdf', desc:'A simple PDF of your slides', kw:'ppt pptx slides',
+ run(t){
+  t.drop({accept:'.pptx', label:'Choose a .pptx file', onchange:()=>t.refresh()});
+  t.note('Best effort: it keeps pictures and text boxes. Themes, charts, tables and non-English text may be lost. For an exact copy, use "Save as PDF" in PowerPoint.');
+  t.action('Make PDF', async () => {
+    await need('jspdf','jszip');
+    const f = t.files[0], zip = await JSZip.loadAsync(await f.arrayBuffer());
+    const xml = async p => new DOMParser().parseFromString(await zip.file(p).async('string'), 'application/xml');
+    if(!zip.file('ppt/presentation.xml')) throw new Error('This is not a .pptx file.');
+    const sz = (await xml('ppt/presentation.xml')).getElementsByTagName('p:sldSz')[0], E = 12700;
+    const W = (+sz?.getAttribute('cx')||9144000)/E, H = (+sz?.getAttribute('cy')||6858000)/E;
+    const num = n => +n.match(/(\d+)\.xml/)[1];
+    const slides = Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>num(a)-num(b));
+    if(!slides.length) throw new Error('No slides found.');
+    const o = W>H?'l':'p', doc = new jspdf.jsPDF({unit:'pt', format:[W,H], orientation:o});
+    for(const [i,path] of slides.entries()){
+      if(i) doc.addPage([W,H], o);
+      const s = await xml(path), rels = {}, rp = path.replace('slides/','slides/_rels/')+'.rels';
+      if(zip.file(rp)) [...(await xml(rp)).getElementsByTagName('Relationship')].forEach(r => rels[r.getAttribute('Id')] = r.getAttribute('Target'));
+      const box = n => { const off = n.getElementsByTagName('a:off')[0], ext = n.getElementsByTagName('a:ext');
+        const e = [...ext].find(x=>x.hasAttribute('cx')); return off && e ? {x:off.getAttribute('x')/E, y:off.getAttribute('y')/E, w:e.getAttribute('cx')/E, h:e.getAttribute('cy')/E} : null; };
+      let flow = 60;
+      for(const node of s.getElementsByTagName('p:spTree')[0]?.children || []){
+        if(node.nodeName==='p:pic'){
+          const id = node.getElementsByTagName('a:blip')[0]?.getAttribute('r:embed'), b = box(node), target = rels[id];
+          const file = target && zip.file('ppt/media/'+target.split('/').pop()), ext = target?.split('.').pop().toLowerCase();
+          if(b && file && /^(png|jpe?g)$/.test(ext)) doc.addImage(`data:image/${ext==='png'?'png':'jpeg'};base64,`+await file.async('base64'), ext==='png'?'PNG':'JPEG', b.x,b.y,b.w,b.h);
+        } else if(node.nodeName==='p:sp'){
+          const b = box(node); let y = b ? b.y : flow;
+          for(const p of node.getElementsByTagName('a:p')){
+            const line = [...p.getElementsByTagName('a:t')].map(x=>x.textContent).join('');
+            const size = (+p.getElementsByTagName('a:rPr')[0]?.getAttribute('sz')||1800)/100;
+            if(!line) { y += size; continue; }
+            doc.setFontSize(size);
+            for(const l of doc.splitTextToSize(line, b?b.w:W-80)){ y += size*1.2; doc.text(l, b?b.x+4:40, y); }
+          }
+          if(!b) flow = y+20;
+        }
+      }
+    }
+    return t.download(doc.output('blob'), baseName(f)+'.pdf');
+  }, needFile(t));
+ }});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+const one = (t, label, onchange, accept='image/*') => t.drop({accept, label, onchange});
+/* shared by simple "pick a photo, see the result at once" tools */
+const auto = (t, fn, label='Choose a photo', accept='image/*') => {
+  const run = () => t.files[0] ? t.go(()=>fn(t.files[0]), {busy:'Looking at your photo…'}) : null;
+  one(t, label, run, accept); return run;
+};
+
+tool('imgedit', {cat:'image', name:'Crop, Resize, Compress', icon:'imgedit', desc:'Exact size or target KB', kw:'photo chota karo kb passport signature ssc form size reduce',
+ run(t){
+  let img, crop, url;
+  const stage = el('div',{style:'text-align:center'});
+  t.cleanup.push(()=>url && URL.revokeObjectURL(url));
+  one(t, 'Choose a photo', async files => {
+    img = null; stage.replaceChildren(); t.refresh && t.refresh(); if(!files[0]) return;
+    try{ img = await loadImage(files[0]); }catch(e){ toast(e.message); return; }
+    if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(files[0]);
+    const pic = el('img',{src:url, alt:'Photo to crop'}), box = el('div',{class:'box'}, el('i'));
+    stage.replaceChildren(el('div',{class:'crop'}, pic, box));
+    pic.onload = () => setRatio(ratio.value);
+    let drag;
+    box.onpointerdown = e => { e.preventDefault(); box.setPointerCapture(e.pointerId); drag = {x:e.clientX, y:e.clientY, c:{...crop}, size:e.target!==box}; };
+    box.onpointermove = e => {
+      if(!drag) return;
+      const k = img.naturalWidth/pic.clientWidth, dx = (e.clientX-drag.x)*k, dy = (e.clientY-drag.y)*k, c = drag.c, R = +ratio.value;
+      if(drag.size){
+        let w = Math.max(20, Math.min(img.naturalWidth-c.x, c.w+dx)), h = Math.max(20, Math.min(img.naturalHeight-c.y, c.h+dy));
+        if(R){ h = w/R; if(c.y+h > img.naturalHeight){ h = img.naturalHeight-c.y; w = h*R; } }
+        crop = {x:c.x, y:c.y, w, h};
+      } else crop = {w:c.w, h:c.h, x:Math.max(0,Math.min(img.naturalWidth-c.w, c.x+dx)), y:Math.max(0,Math.min(img.naturalHeight-c.h, c.y+dy))};
+      paint();
+    };
+    box.onpointerup = box.onpointercancel = () => drag = null;
+    t.refresh();
+  });
+  t.add(stage);
+  const paint = () => { const b = $('.box', stage); if(!b || !crop) return;
+    Object.assign(b.style, {left:crop.x/img.naturalWidth*100+'%', top:crop.y/img.naturalHeight*100+'%', width:crop.w/img.naturalWidth*100+'%', height:crop.h/img.naturalHeight*100+'%'});
+    width.placeholder = Math.round(crop.w); };
+  const setRatio = r => { if(!img) return; const W = img.naturalWidth, H = img.naturalHeight; let w = W, h = H;
+    if(+r){ if(W/H > r) w = H*r; else h = W/r; } crop = {x:(W-w)/2, y:(H-h)/2, w, h}; paint(); };
+  const ratio = t.seg('Shape', [[0,'Free'],[1,'Square'],[35/45,'Passport'],[4/3,'4:3'],[16/9,'16:9']], 0, setRatio);
+  const width = t.num('Output width in pixels (height follows)', '', {min:1});
+  const fmt = t.seg('Format', [['image/jpeg','JPG'],['image/png','PNG'],['image/webp','WEBP']], 'image/jpeg');
+  const kb = t.num('Keep under this many KB (optional)', '', {min:1, placeholder:'e.g. 50'});
+  const q = t.range('Quality', 20, 100, 90, '%');
+  t.action('Save photo', async () => {
+    let w = Math.round(+width.value || crop.w), h = Math.max(1, Math.round(w*crop.h/crop.w));
+    const draw = () => { const c = canvasOf(w,h), x = c.getContext('2d'); if(fmt.value==='image/jpeg'){ x.fillStyle='#fff'; x.fillRect(0,0,w,h); } x.imageSmoothingQuality='high'; x.drawImage(img, crop.x,crop.y,crop.w,crop.h, 0,0,w,h); return c; };
+    let c = draw(), blob;
+    const target = +kb.value*1024;
+    if(target){
+      for(let round=0; round<12; round++){
+        if(fmt.value !== 'image/png'){
+          let lo=.1, hi=1, best;
+          for(let i=0;i<7;i++){ const m=(lo+hi)/2, b=await toBlob(c,fmt.value,m); if(b.size<=target){ best=b; lo=m; } else hi=m; }
+          blob = best;
+        } else { const b = await toBlob(c); blob = b.size<=target ? b : null; }
+        if(blob) break;
+        w = Math.max(1, Math.round(w*.85)); h = Math.max(1, Math.round(h*.85)); c = draw();
+      }
+      if(!blob) throw new Error('Could not get it that small. Try a higher KB limit.');
+    } else blob = await toBlob(c, fmt.value, q.value/100);
+    const ext = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[blob.type];
+    return [t.img(blob), t.big(size(blob.size), `${w} × ${h} pixels`), t.download(blob, `${baseName(t.files[0])}-edited.${ext}`)];
+  }, () => !!img);
+ }});
+
+tool('metadata', {cat:'image', name:'Photo Info Cleaner', icon:'metadata', desc:'See hidden EXIF and GPS, then remove it', kw:'metadata exif location gps privacy remove',
+ run(t){
+  auto(t, async file => {
+    await need('exifr');
+    const img = await loadImage(file);
+    let tags = {};
+    try{ tags = await exifr.parse(file, {tiff:true, exif:true, gps:true, iptc:true, xmp:true}) || {}; }catch(e){}
+    const rows = [], fmt = v => v instanceof Date ? v.toLocaleString() : Array.isArray(v) ? v.join(', ') : typeof v==='number' ? +v.toFixed(5) : v;
+    for(const [k,v] of Object.entries(tags)){
+      if(/^\d+$/.test(k) || /thumbnail|makernote/i.test(k) || v == null || v.buffer || (typeof v==='object' && !(v instanceof Date) && !Array.isArray(v))) continue;
+      if(k==='latitude'||k==='longitude') continue;
+      rows.push([k.replace(/([a-z])([A-Z])/g,'$1 $2'), fmt(v)]);
+    }
+    const gps = tags.latitude != null && tags.longitude != null;
+    return [
+      t.kv([['Name',file.name],['Size',size(file.size)],['Pixels',`${img.naturalWidth} × ${img.naturalHeight}`]], 'File'),
+      gps ? el('div',{class:'err'}, 'This photo reveals where it was taken. ', el('a',{href:`https://maps.google.com/?q=${tags.latitude},${tags.longitude}`, target:'_blank', rel:'noopener'}, 'See the spot on a map')) : el('p',{class:'note'},'No location saved in this photo.'),
+      rows.length ? t.kv(rows, 'Hidden details') : el('p',{class:'note'},'No camera details found. Apps like WhatsApp usually remove them.'),
+      el('button',{class:'btn', onclick: async () => {
+        const c = canvasOf(img.naturalWidth, img.naturalHeight); c.getContext('2d').drawImage(img,0,0);
+        const png = file.type==='image/png';
+        save(await toBlob(c, png?'image/png':'image/jpeg', .95), `${baseName(file)}-clean.${png?'png':'jpg'}`);
+      }}, 'Download a clean copy')
+    ];
+  });
+ }});
+
+tool('palette', {cat:'image', name:'Color Palette', icon:'palette', desc:'Main colors of any photo', kw:'colour hex design',
+ run(t){
+  auto(t, async file => {
+    const img = await loadImage(file), c = canvasOf(120,120), x = c.getContext('2d'); x.drawImage(img,0,0,120,120);
+    const d = x.getImageData(0,0,120,120).data, buckets = {};
+    for(let i=0;i<d.length;i+=4){ if(d[i+3]<128) continue; const k = [d[i],d[i+1],d[i+2]].map(v=>Math.round(v/32)).join(); const b = buckets[k] ||= [0,0,0,0]; b[0]+=d[i]; b[1]+=d[i+1]; b[2]+=d[i+2]; b[3]++; }
+    const cols = Object.values(buckets).sort((a,b)=>b[3]-a[3]).slice(0,8).map(b => '#'+[0,1,2].map(i=>Math.round(b[i]/b[3]).toString(16).padStart(2,'0')).join('').toUpperCase());
+    return [t.img(file), el('div',{class:'row'}, cols.map(h => el('button',{class:'card', style:'min-width:90px', onclick:()=>copy(h)}, el('div',{style:`height:54px;border-radius:10px;background:${h}`}), el('b',{},h)))), el('p',{class:'note'},'Tap a color to copy it.')];
+  });
+ }});
+
+tool('colorblind', {cat:'image', name:'Color Blindness View', icon:'colorblind', desc:'Check how others see your design', kw:'accessibility simulator',
+ run(t){
+  const M = {protanopia:[.567,.433,0,.558,.442,0,0,.242,.758], deuteranopia:[.625,.375,0,.7,.3,0,0,.3,.7], tritanopia:[.95,.05,0,0,.433,.567,0,.475,.525], grayscale:[.299,.587,.114,.299,.587,.114,.299,.587,.114]};
+  let type;
+  const run = auto(t, async file => {
+    const img = await loadImage(file), c = canvasOf(img.naturalWidth,img.naturalHeight), x = c.getContext('2d'); x.drawImage(img,0,0);
+    const id = x.getImageData(0,0,c.width,c.height), d = id.data, m = M[type.value];
+    for(let i=0;i<d.length;i+=4){ const r=d[i],g=d[i+1],b=d[i+2]; d[i]=r*m[0]+g*m[1]+b*m[2]; d[i+1]=r*m[3]+g*m[4]+b*m[5]; d[i+2]=r*m[6]+g*m[7]+b*m[8]; }
+    x.putImageData(id,0,0); const blob = await toBlob(c);
+    return [t.img(blob), t.download(blob, `${baseName(file)}-${type.value}.png`, 'Download')];
+  });
+  type = t.seg('Vision type', [['protanopia','Red-weak'],['deuteranopia','Green-weak'],['tritanopia','Blue-weak'],['grayscale','No color']], 'protanopia', ()=>run());
+ }});
+
+tool('favicon', {cat:'image', name:'Favicon and App Icons', icon:'favicon', desc:'All icon sizes in one zip', kw:'website icon logo',
+ run(t){
+  auto(t, async file => {
+    await need('jszip');
+    const img = await loadImage(file), zip = new JSZip(), s = Math.min(img.naturalWidth,img.naturalHeight);
+    for(const n of [16,32,48,180,192,512]){ const c = canvasOf(n,n), x = c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,n,n); zip.file(`icon-${n}.png`, await toBlob(c)); }
+    return [t.img(file), t.download(await zip.generateAsync({type:'blob'}), 'icons.zip')];
+  });
+ }});
+
+tool('imgb64', {cat:'image', name:'Image and Base64', icon:'imgb64', desc:'Photo to text and back', kw:'data uri encode',
+ run(t){
+  const run = auto(t, async file => {
+    const url = await new Promise(res => { const r = new FileReader(); r.onload = ()=>res(r.result); r.readAsDataURL(file); });
+    return t.textOut(url, baseName(file)+'-base64.txt');
+  });
+  const txt = t.area('Or paste Base64 to get the image back', {rows:4});
+  txt.addEventListener('input', () => { if(!txt.value.trim()) return; t.go(async () => {
+    let v = txt.value.trim(); if(!v.startsWith('data:')) v = 'data:image/png;base64,'+v.replace(/\s/g,'');
+    let blob; try{ blob = await (await fetch(v)).blob(); await loadImage(blob); }catch(e){ throw new Error('That is not a complete Base64 image.'); }
+    return [t.img(blob), t.download(blob, 'image.'+(blob.type.split('/')[1]||'png').replace('+xml',''))];
+  }); });
+ }});
+
+tool('qrscan', {cat:'image', name:'QR Scanner', icon:'qrscan', desc:'Read a QR code from a photo', kw:'scan barcode',
+ run(t){
+  auto(t, async file => {
+    await need('jsqr');
+    const img = await loadImage(file);
+    for(const max of [1000, 1800, 500]){
+      const k = Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight)), c = canvasOf(Math.round(img.naturalWidth*k), Math.round(img.naturalHeight*k)), x = c.getContext('2d');
+      x.drawImage(img,0,0,c.width,c.height);
+      const hit = jsQR(x.getImageData(0,0,c.width,c.height).data, c.width, c.height);
+      if(hit) return [...t.textOut(hit.data), /^https?:\/\//i.test(hit.data) ? el('a',{class:'btn sec', href:hit.data, target:'_blank', rel:'noopener noreferrer'}, 'Open link (check the address first)') : null];
+    }
+    throw new Error('No QR code found. Use a sharper, straighter photo.');
+  }, 'Choose a photo of a QR code');
+ }});
+
+tool('stego', {cat:'secure', name:'Hidden Message in Photo', icon:'stego', desc:'Hide text inside a picture, or reveal it', kw:'steganography secret chhupao', private:true,
+ run(t){
+  one(t, 'Choose a photo', ()=>t.refresh&&t.refresh());
+  const mode = t.seg('', [['hide','Hide a message'],['read','Reveal']], 'hide', v => msg.parentNode.hidden = v!=='hide');
+  const msg = t.area('Secret message', {rows:3});
+  t.note('Keep the result as PNG. Sending it as a normal WhatsApp photo destroys the message.');
+  t.action('Go', async () => {
+    const f = t.files[0], img = await loadImage(f), c = canvasOf(img.naturalWidth,img.naturalHeight), x = c.getContext('2d'); x.drawImage(img,0,0);
+    const id = x.getImageData(0,0,c.width,c.height), d = id.data, slot = i => (i/3|0)*4 + i%3, cap = c.width*c.height*3;
+    if(mode.value==='hide'){
+      const m = new TextEncoder().encode(msg.value), all = new Uint8Array(4+m.length);
+      new DataView(all.buffer).setUint32(0, m.length); all.set(m,4);
+      if(all.length*8 > cap) throw new Error('Message is too long for this photo.');
+      for(let i=0;i<all.length*8;i++){ const k = slot(i); d[k] = (d[k]&254) | ((all[i>>3]>>(7-i%8))&1); }
+      for(let i=3;i<d.length;i+=4) d[i]=255;
+      x.putImageData(id,0,0); const blob = await toBlob(c);
+      return [t.img(blob), t.download(blob, baseName(f)+'-hidden.png')];
+    }
+    const read = (from, n) => { const out = new Uint8Array(n); for(let i=0;i<n*8;i++) out[i>>3] |= (d[slot(from*8+i)]&1) << (7-i%8); return out; };
+    const len = new DataView(read(0,4).buffer).getUint32(0);
+    try{ if(!len || (len+4)*8 > cap) throw 0; return t.textOut(new TextDecoder('utf-8',{fatal:true}).decode(read(4,len))); }
+    catch(e){ throw new Error('No hidden message found in this photo.'); }
+  }, () => t.files.length && (mode.value==='read' || msg.value.trim()));
+ }});
+
+tool('ela', {cat:'image', name:'Edit Detector', icon:'ela', desc:'Spot areas that may be touched up', kw:'fake photo edited check forensic',
+ run(t){
+  t.note('This highlights areas with a different compression history (Error Level Analysis). It is a clue to look closer, never proof that a photo is fake or real.');
+  auto(t, async file => {
+    const img = await loadImage(file), k = Math.min(1, 2000/Math.max(img.naturalWidth,img.naturalHeight));
+    const c = canvasOf(Math.round(img.naturalWidth*k), Math.round(img.naturalHeight*k)), x = c.getContext('2d'); x.drawImage(img,0,0,c.width,c.height);
+    const a = x.getImageData(0,0,c.width,c.height), re = await loadImage(c.toDataURL('image/jpeg',.9));
+    x.drawImage(re,0,0); const b = x.getImageData(0,0,c.width,c.height).data, d = a.data;
+    for(let i=0;i<d.length;i+=4){ const v = (Math.abs(d[i]-b[i])+Math.abs(d[i+1]-b[i+1])+Math.abs(d[i+2]-b[i+2]))*4; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+    x.putImageData(a,0,0); const blob = await toBlob(c);
+    return [t.img(blob), el('p',{class:'note'},'Look for patches that glow very differently from similar surfaces around them. Edges and text glow naturally.'), t.download(blob, baseName(file)+'-edit-map.png', 'Download map')];
+  });
+ }});
+
+tool('jpegquality', {cat:'image', name:'JPEG Quality Check', icon:'jpegquality', desc:'How compressed is this photo?', kw:'quality estimate',
+ run(t){
+  const STD=[16,11,10,16,24,40,51,61,12,12,14,19,26,58,60,55,14,13,16,24,40,57,69,56,14,17,22,29,51,87,80,62,18,22,37,56,68,109,103,77,24,35,55,64,81,104,113,92,49,64,78,87,103,121,120,101,72,92,95,98,112,100,103,99];
+  auto(t, async file => {
+    const b = new Uint8Array(await file.arrayBuffer());
+    if(b[0]!==255||b[1]!==216) throw new Error('This is not a JPEG file.');
+    let table, i = 2;
+    while(i+4 < b.length && !table){
+      if(b[i]!==255){ i++; continue; }
+      const m = b[i+1]; if(m===0xDA) break;
+      if(m===255){ i++; continue; } if(m===1||(m>=0xD0&&m<=0xD9)){ i+=2; continue; }
+      const len = b[i+2]<<8|b[i+3];
+      if(m===0xDB){ let p=i+4; while(p<i+2+len){ const h=b[p++], wide=h>>4, v=[]; for(let k=0;k<64;k++){ v.push(wide ? b[p]<<8|b[p+1] : b[p]); p+=wide?2:1; } if((h&15)===0) table=v; } }
+      i += 2+len;
+    }
+    if(!table) throw new Error('No compression table found in this file.');
+    /* file stores the table in zig-zag order, so compare sorted values */
+    const sortN = a => [...a].sort((x,y)=>x-y), want = sortN(table);
+    let best=50, diff=Infinity;
+    for(let q=1;q<=100;q++){ const s = q<50?5000/q:200-q*2, got = sortN(STD.map(v=>Math.min(255,Math.max(1,Math.floor((v*s+50)/100))))); const e = got.reduce((n,v,k)=>n+Math.abs(v-want[k]),0); if(e<diff){ diff=e; best=q; } }
+    return [t.big('~'+best, 'estimated quality out of 100'), el('p',{class:'note'}, best>=90?'High quality, lightly compressed.':best>=70?'Good quality, typical of phone photos.':best>=40?'Noticeably compressed, probably re-saved or shared.':'Heavily compressed.')];
+  }, 'Choose a JPEG', 'image/jpeg');
+ }});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+const rand = n => { const a = new Uint32Array(1), lim = 4294967296 - 4294967296%n; do crypto.getRandomValues(a); while(a[0] >= lim); return a[0]%n; };
+const wordsOf = s => s.match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*/gu) || [];
+
+tool('wordcount', {cat:'text', name:'Word Counter', icon:'wordcount', desc:'Words, characters, reading time', kw:'count essay shabd gino',
+ run(t){
+  const txt = t.area('Your text', {rows:9, placeholder:'Type or paste here'});
+  const run = t.live(() => { const s = txt.value, w = wordsOf(s).length; if(!s) return null;
+    return [t.big(w.toLocaleString(), w===1?'word':'words'), t.kv([['Characters',[...s].length],['Without spaces',[...s.replace(/\s/g,'')].length],['Sentences',(s.match(/[^.!?।]+[.!?।]*/g)||[]).filter(x=>x.trim()).length],['Paragraphs',s.split(/\n\s*\n/).filter(x=>x.trim()).length],['Reading time',Math.max(1,Math.round(w/220))+' min'],['Speaking time',Math.max(1,Math.round(w/130))+' min']])]; });
+  t.drop({accept:'.pdf,.txt,text/plain,application/pdf', label:'Or open a PDF or .txt', onchange: async f => { if(!f[0]) return; try{ txt.value = /pdf$/i.test(f[0].name) ? await pdfText(f[0]) : await f[0].text(); run(); }catch(e){ toast(e.message); } }});
+ }});
+
+tool('casetext', {cat:'text', name:'Text Case', icon:'casetext', desc:'UPPER, Title, camelCase and more', kw:'uppercase lowercase capital',
+ run(t){
+  const txt = t.area('Your text', {placeholder:'Type or paste here'});
+  const cap = w => w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+  t.live(() => { const s = txt.value; if(!s.trim()) return null;
+    const w = wordsOf(s.replace(/([a-z])([A-Z])/g,'$1 $2'));
+    return t.kv([['UPPER',s.toUpperCase()],['lower',s.toLowerCase()],['Title',s.replace(/[\p{L}\p{M}'’]+/gu,cap)],['Sentence',s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())],['camelCase',w.map((x,i)=>i?cap(x):x.toLowerCase()).join('')],['PascalCase',w.map(cap).join('')],['snake_case',w.join('_').toLowerCase()],['kebab-case',w.join('-').toLowerCase()]]); });
+ }});
+
+tool('encodetext', {cat:'text', name:'Encode and Decode', icon:'encodetext', desc:'Base64, URL and HTML', kw:'base64 url html entities',
+ run(t){
+  const type = t.seg('Type', ['Base64','URL','HTML'], 'Base64'), dir = t.seg('', ['Encode','Decode'], 'Encode'), txt = t.area('Text');
+  t.live(() => { const s = txt.value; if(!s) return null; const enc = dir.value==='Encode'; let r;
+    try{
+      if(type.value==='Base64') r = enc ? btoa(Array.from(new TextEncoder().encode(s), b=>String.fromCharCode(b)).join('')) : new TextDecoder().decode(Uint8Array.from(atob(s.trim()), c=>c.charCodeAt(0)));
+      else if(type.value==='URL') r = enc ? encodeURIComponent(s) : decodeURIComponent(s);
+      else r = enc ? s.replace(/[&<>"']/g, c=>`&#${c.charCodeAt(0)};`) : new DOMParser().parseFromString(s.replace(/</g,'&lt;'),'text/html').body.textContent;
+    }catch(e){ throw new Error(`This is not valid ${type.value} text.`); }
+    return t.textOut(r); });
+ }});
+
+tool('jsonfmt', {cat:'text', name:'JSON Formatter', icon:'jsonfmt', desc:'Check, tidy or minify JSON', kw:'validate pretty',
+ run(t){
+  const mode = t.seg('', ['Tidy','Minify'], 'Tidy'), txt = t.area('Paste JSON', {rows:12});
+  t.live(() => { if(!txt.value.trim()) return null; let v;
+    try{ v = JSON.parse(txt.value); }catch(e){ const p = +(e.message.match(/position (\d+)/)||[])[1]; throw new Error(p>=0 ? `Invalid JSON near line ${txt.value.slice(0,p).split('\n').length}: ${e.message}` : e.message); }
+    return t.textOut(JSON.stringify(v, null, mode.value==='Tidy'?2:0), 'data.json'); });
+ }});
+
+tool('diff', {cat:'text', name:'Compare Texts', icon:'diff', desc:'See exactly what changed', kw:'diff difference',
+ run(t){
+  const a = t.area('Original'), b = t.area('Changed');
+  t.live(() => { if(!a.value && !b.value) return null;
+    const x = a.value.split('\n'), y = b.value.split('\n');
+    if(x.length*y.length > 4e6) throw new Error('These texts are too long to compare here. Try a smaller part.');
+    const L = Array.from({length:x.length+1}, ()=>new Uint16Array(y.length+1));
+    for(let i=x.length-1;i>=0;i--) for(let j=y.length-1;j>=0;j--) L[i][j] = x[i]===y[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+    const out=[]; let i=0,j=0, add=0, del=0;
+    const line = (c,p,s) => out.push(el('div',{class:c}, p+s));
+    while(i<x.length||j<y.length){ if(i<x.length&&j<y.length&&x[i]===y[j]){ line('','  ',x[i]); i++; j++; } else if(j<y.length&&(i>=x.length||L[i][j+1]>=L[i+1][j])){ line('add','+ ',y[j++]); add++; } else { line('del','- ',x[i++]); del++; } }
+    return [el('p',{class:'note'}, add||del ? `${add} lines added, ${del} removed` : 'Both texts are the same.'), el('div',{class:'pre'}, out)]; }, 300);
+ }});
+
+tool('notes', {cat:'text', name:'Quick Notes', icon:'casetext', desc:'Saves as you type, on this device', kw:'notepad likho', isNew:true, private:true,
+ run(t){
+  const n = t.area('Note', {rows:14, value:store.get('ots.note',''), placeholder:'Start writing'});
+  t.live(() => { store.set('ots.note', n.value); return n.value ? [t.big(wordsOf(n.value).length, 'words saved on this device'), el('button',{class:'btn', onclick:()=>save(new Blob([n.value]),'note.txt')}, 'Download'), el('button',{class:'btn sec', onclick:()=>copy(n.value)}, 'Copy')] : null; }, 100);
+ }});
+
+tool('speak', {cat:'text', name:'Text to Speech', icon:'dictionary', desc:'Listen to any text', kw:'voice bolo read aloud hindi', isNew:true,
+ run(t){
+  if(!window.speechSynthesis) return t.note('This browser cannot read text aloud.');
+  const txt = t.area('Text to read', {placeholder:'Type in English or Hindi'}), rate = t.seg('Speed', [[.75,'Slow'],[1,'Normal'],[1.4,'Fast']], 1);
+  t.button('Read aloud', () => { if(!txt.value.trim()) return toast('Type something first'); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt.value); u.rate = rate.value; u.lang = /[\u0900-\u097f]/.test(txt.value)?'hi-IN':'en-IN'; speechSynthesis.speak(u); t.done(); });
+  t.button('Stop', ()=>speechSynthesis.cancel(), 'btn sec');
+  t.out.hidden = true; t.cleanup.push(()=>speechSynthesis.cancel());
+ }});
+
+tool('qrgen', {cat:'text', name:'QR Code Maker', icon:'qrgen', desc:'Links, text or UPI payments', kw:'qr generator upi payment link banao',
+ run(t){
+  const kind = t.seg('', [['text','Text or link'],['upi','UPI payment'],['wifi','Wi-Fi']], 'text', v => { for(const [k,a] of Object.entries(groups)) a.forEach(f=>f.parentNode.hidden = k!==v); });
+  const text = t.area('Text or link', {rows:3});
+  const vpa = t.text('UPI ID', {placeholder:'name@bank'}), payee = t.text('Payee name'), amt = t.num('Amount (optional)', '');
+  const ssid = t.text('Wi-Fi name'), pass = t.text('Wi-Fi password');
+  const groups = {text:[text], upi:[vpa,payee,amt], wifi:[ssid,pass]};
+  [...groups.upi, ...groups.wifi].forEach(f=>f.parentNode.hidden = true);
+  const color = t.field('Color', el('input',{type:'color', value:'#000000', style:'width:70px;height:40px'}));
+  const esc = s => s.replace(/([\\;,:"])/g,'\\$1');
+  t.live(async () => {
+    const v = kind.value==='text' ? text.value : kind.value==='upi' ? (vpa.value.includes('@') ? `upi://pay?pa=${encodeURIComponent(vpa.value.trim()).replace('%40','@')}&pn=${encodeURIComponent(payee.value)}${+amt.value>0?'&am='+(+amt.value).toFixed(2):''}&cu=INR` : '') : (ssid.value ? `WIFI:T:${pass.value?'WPA':'nopass'};S:${esc(ssid.value)};P:${esc(pass.value)};;` : '');
+    if(!v) return null;
+    await need('qr');
+    const tmp = el('div');
+    try{ new QRCode(tmp, {text:unescape(encodeURIComponent(v)), width:512, height:512, colorDark:color.value, colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M}); }
+    catch(e){ throw new Error('That is too long for one QR code. Shorten it.'); }
+    const src = $('canvas', tmp), c = canvasOf(576,576), x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,576,576); x.drawImage(src,32,32);
+    const blob = await toBlob(c); const im = t.img(blob); im.style.maxWidth='280px';
+    return [im, t.download(blob,'qr-code.png','Download QR')];
+  }, 300);
+ }});
+
+tool('pwgen', {cat:'secure', name:'Password Generator', icon:'pwgen', desc:'Strong random passwords', kw:'random password banao', private:true,
+ run(t){
+  const len = t.range('Length', 8, 48, 16), kinds = t.seg('Characters', [['all','All'],['easy','No symbols'],['pin','PIN']], 'all');
+  const sets = {all:['abcdefghijkmnpqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789','!@#$%^&*?-_=+'], easy:['abcdefghijkmnpqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789'], pin:['0123456789']};
+  const make = () => { const s = sets[kinds.value], all = s.join(''), r = s.map(x=>x[rand(x.length)]); while(r.length < +len.value) r.push(all[rand(all.length)]); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } const pw = r.join(''); return [t.big(pw, `${Math.round(len.value*Math.log2(all.length))} bits of randomness`), el('button',{class:'btn', onclick:()=>copy(pw)}, 'Copy password')]; };
+  const run = t.live(make, 0); t.button('New password', run, 'btn sec');
+ }});
+
+tool('pwstrength', {cat:'secure', name:'Password Strength', icon:'pwstrength', desc:'How hard is yours to guess?', kw:'check password', private:true,
+ run(t){
+  const p = t.text('Password', {type:'password'});
+  t.field('', el('button',{type:'button', class:'btn sec sm', onclick:()=>p.type = p.type==='password'?'text':'password'}, 'Show or hide'));
+  t.live(() => { const s = p.value; if(!s) return null;
+    let pool = (/[a-z]/.test(s)?26:0)+(/[A-Z]/.test(s)?26:0)+(/\d/.test(s)?10:0)+(/[^a-zA-Z0-9]/.test(s)?33:0);
+    let bits = s.length*Math.log2(pool);
+    const common = /password|qwerty|123456|111111|iloveyou|admin|welcome/i.test(s) || /^(.)\1+$/.test(s); if(common) bits = Math.min(bits,18);
+    const label = bits<36?'Very weak':bits<50?'Weak':bits<65?'Fair':bits<85?'Strong':'Very strong';
+    const sec = 2**bits/2/1e10, time = sec<1?'under a second':sec<3600?Math.ceil(sec/60)+' minutes':sec<86400?Math.ceil(sec/3600)+' hours':sec<31536000?Math.ceil(sec/86400)+' days':sec<31536e5?Math.ceil(sec/31536000)+' years':'centuries';
+    return [t.big(label, `Rough guess time: ${time}`), common ? el('p',{class:'err'}, 'It contains a very common pattern. Attackers try these first.') : el('p',{class:'note'}, 'A rough estimate. Names, dates and reused passwords are weaker than this shows.')]; }, 80);
+ }});
+
+tool('hashcheck', {cat:'secure', name:'File Checksum', icon:'hashcheck', desc:'SHA-256 fingerprint of any file', kw:'hash sha verify',
+ run(t){
+  let res;
+  const expect = () => { const v = want.value.trim().toLowerCase(); if(res) t.show(res.node, v ? el('div',{class: res.all.includes(v)?'big':'err'}, res.all.includes(v)?'✓ Matches':'Does not match') : null); };
+  t.drop({onchange: f => { res = null; if(!f[0]) return; t.go(async () => { const buf = await f[0].arrayBuffer(), rows = [];
+    for(const a of ['SHA-256','SHA-1','SHA-512']) rows.push([a, Array.from(new Uint8Array(await crypto.subtle.digest(a,buf)), b=>b.toString(16).padStart(2,'0')).join('')]);
+    res = {node:t.kv(rows, f[0].name), all:rows.map(r=>r[1])}; setTimeout(expect); return res.node; }); }});
+  const want = t.text('Expected hash (optional)', {placeholder:'Paste to compare'}); want.addEventListener('input', expect);
+ }});
+
+/* Same format as the earlier version: salt(16) + iv(12) + AES-GCM(name length, name, data) */
+tool('filecrypt', {cat:'secure', name:'Lock a File', icon:'filecrypt', desc:'AES-256 password encryption', kw:'encrypt decrypt password protect lock', private:true,
+ run(t){
+  t.drop({onchange:f => { if(f[0] && /\.enc$/i.test(f[0].name)) [...mode.children][1].click(); t.refresh(); }});
+  const mode = t.seg('', [['enc','Lock'],['dec','Unlock']], 'enc');
+  const pw = t.text('Password', {type:'password', autocomplete:'new-password'});
+  t.note('There is no password recovery. Keep the original until you have tested that it unlocks.');
+  t.action('Go', async () => {
+    const f = t.files[0], key = async (salt, use) => crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:200000, hash:'SHA-256'}, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey']), {name:'AES-GCM', length:256}, false, [use]);
+    const data = new Uint8Array(await f.arrayBuffer());
+    if(mode.value==='enc'){
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), name = new TextEncoder().encode(f.name);
+      const plain = new Uint8Array(2+name.length+data.length); new DataView(plain.buffer).setUint16(0,name.length); plain.set(name,2); plain.set(data,2+name.length);
+      const enc = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await key(salt,'encrypt'), plain);
+      return t.download(new Blob([salt,iv,enc]), f.name+'.enc');
+    }
+    let plain;
+    try{ plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:data.slice(16,28)}, await key(data.slice(0,16),'decrypt'), data.slice(28))); }
+    catch(e){ throw new Error('Wrong password, or the file is damaged.'); }
+    const n = plain[0]<<8|plain[1];
+    return t.download(new Blob([plain.slice(2+n)]), new TextDecoder().decode(plain.slice(2,2+n)) || 'unlocked-file');
+  }, () => t.files.length && pw.value);
+ }});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const nice = n => Number.isFinite(n) ? (+n.toPrecision(10)).toLocaleString('en-IN', {maximumFractionDigits:6}) : '—';
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const day = s => new Date(s+'T00:00:00');
+function ymd(a, b){ // whole years, months, days from a to b
+  const addM = n => { const d = new Date(a.getFullYear(), a.getMonth()+n, 1); d.setDate(Math.min(a.getDate(), new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return d; };
+  let m = (b.getFullYear()-a.getFullYear())*12 + b.getMonth()-a.getMonth(); if(addM(m) > b) m--;
+  return [Math.floor(m/12), m%12, Math.round((b-addM(m))/864e5)];
+}
+
+tool('agecalc', {cat:'calc', name:'Age Calculator', icon:'agecalc', desc:'Exact age on any date, for forms too', kw:'umar age ssc cutoff birthday', private:true,
+ run(t){
+  const dob = t.text('Date of birth', {type:'date', max:today()}), on = t.text('Age on', {type:'date', value:today()});
+  t.live(() => { if(!dob.value || !on.value) return null; const a = day(dob.value), b = day(on.value); if(a>b) throw new Error('The birth date is after the "Age on" date.');
+    const [y,m,d] = ymd(a,b), next = new Date(b.getFullYear(), a.getMonth(), a.getDate()); if(next<b) next.setFullYear(next.getFullYear()+1);
+    return [t.big(`${y} years`, `${m} months, ${d} days`), t.kv([['Total days', Math.round((b-a)/864e5).toLocaleString('en-IN')],['Born on', a.toLocaleDateString('en-IN',{weekday:'long'})],['Next birthday in', Math.round((next-b)/864e5)+' days']])]; });
+ }});
+
+tool('datediff', {cat:'calc', name:'Days Between Dates', icon:'agecalc', desc:'Countdown to exams and deadlines', kw:'date difference countdown din', isNew:true,
+ run(t){
+  const a = t.text('From', {type:'date', value:today()}), b = t.text('To', {type:'date'});
+  t.live(() => { if(!a.value||!b.value) return null; let x = day(a.value), y = day(b.value); if(x>y) [x,y]=[y,x];
+    const n = Math.round((y-x)/864e5), [yy,m,d] = ymd(x,y);
+    return [t.big(n.toLocaleString('en-IN'), n===1?'day':'days'), t.kv([['Or', `${yy} years, ${m} months, ${d} days`],['Weeks', `${Math.floor(n/7)} weeks, ${n%7} days`]])]; });
+ }});
+
+tool('percent', {cat:'calc', name:'Percentage', icon:'jpegquality', desc:'Percent of, share and change', kw:'percentage pratishat marks discount', isNew:true,
+ run(t){
+  const m = t.seg('Question', [['of','X% of Y'],['is','X is what % of Y'],['chg','Change X to Y']], 'of');
+  const x = t.num('X', ''), y = t.num('Y', '');
+  t.live(() => { if(x.value===''||y.value==='') return null; const a=+x.value, b=+y.value;
+    if(m.value==='of') return t.big(nice(a*b/100), `${a}% of ${b}`);
+    if(m.value==='is') return t.big(nice(a/b*100)+'%', `${a} out of ${b}`);
+    return t.big(nice((b-a)/Math.abs(a)*100)+'%', b>=a?'increase':'decrease'); }, 0);
+ }});
+
+tool('gst', {cat:'calc', name:'GST Calculator', icon:'emicalc', desc:'Add or remove GST', kw:'tax bill', isNew:true,
+ run(t){
+  const amt = t.num('Amount (₹)', ''), rate = t.seg('GST rate', [[5,'5%'],[18,'18%'],[40,'40%']], 18, ()=>custom.value=''), custom = t.num('Or another rate (%)', ''), mode = t.seg('', [['add','Add GST'],['rem','Amount includes GST']], 'add');
+  t.live(() => { if(amt.value==='') return null; const a=+amt.value, r=custom.value!==''?+custom.value:rate.value;
+    const base = mode.value==='add' ? a : a/(1+r/100), tax = base*r/100, f = n => '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2, minimumFractionDigits:2});
+    return [t.big(f(mode.value==='add'?base+tax:base), mode.value==='add'?'Total with GST':'Price before GST'), t.kv([['Before GST',f(base)],['GST '+r+'%',f(tax)],['CGST + SGST',`${f(tax/2)} each`],['Total',f(base+tax)]])]; }, 0);
+ }});
+
+tool('emicalc', {cat:'calc', name:'EMI Calculator', icon:'emicalc', desc:'Monthly loan payment', kw:'loan kist interest', private:true,
+ run(t){
+  const p = t.num('Loan amount (₹)', 500000, {min:0}), r = t.num('Interest per year (%)', 9.5, {min:0, step:.1}), y = t.num('Years', 5, {min:0, step:.5});
+  t.live(() => { const P=+p.value, R=+r.value/1200, N=Math.round(+y.value*12); if(!(P>0&&R>=0&&N>0)) return null;
+    const e = R ? P*R/(1-(1+R)**-N) : P/N; return [t.big(inr(e), 'per month'), t.kv([['Interest', inr(e*N-P)],['Total paid', inr(e*N)],['Months', N]])]; }, 0);
+ }});
+
+tool('sip', {cat:'calc', name:'SIP Calculator', icon:'jpegquality', desc:'What monthly investing could grow to', kw:'investment mutual fund savings', isNew:true, private:true,
+ run(t){
+  const p = t.num('Every month (₹)', 5000), r = t.num('Assumed return per year (%)', 12), y = t.num('Years', 10);
+  t.live(() => { const P=+p.value, i=+r.value/1200, n=Math.round(+y.value*12); if(!(P>0&&i>=0&&n>0)) return null;
+    const v = i ? P*((1+i)**n-1)/i*(1+i) : P*n;
+    return [t.big(inr(v), 'if the return stayed the same'), t.kv([['You invest', inr(P*n)],['Growth', inr(v-P*n)]]), el('p',{class:'note'},'Only an illustration. Real returns go up and down and are not guaranteed.')]; }, 0);
+ }});
+
+tool('unitconv', {cat:'calc', name:'Unit Converter', icon:'unitconv', desc:'Length, weight, area, data and more', kw:'convert km mile kg pound celsius gaj bigha',
+ run(t){
+  const U = {Length:{Metre:1,Kilometre:1000,Centimetre:.01,Millimetre:.001,Mile:1609.344,Yard:.9144,Foot:.3048,Inch:.0254},
+    Weight:{Kilogram:1,Gram:.001,Milligram:1e-6,Pound:.45359237,Ounce:.028349523,Quintal:100,Tonne:1000,Tola:.0116638},
+    Area:{'Square metre':1,'Square foot':.09290304,'Square yard (gaj)':.83612736,Acre:4046.8564,Hectare:10000},
+    Volume:{Litre:1,Millilitre:.001,'US gallon':3.785411784,'Cubic metre':1000},
+    Speed:{'km/h':1,'m/s':3.6,mph:1.609344,Knot:1.852},
+    Data:{MB:1,KB:1/1024,GB:1024,TB:1048576},
+    Temperature:{Celsius:0,Fahrenheit:0,Kelvin:0}};
+  const cat = t.select('Kind', Object.keys(U)), v = t.num('Value', 1), from = t.select('From', Object.keys(U.Length)), to = t.select('To', Object.keys(U.Length), 'Foot');
+  cat.addEventListener('change', () => { const k = Object.keys(U[cat.value]); [from,to].forEach((s,i)=>{ s.replaceChildren(...k.map(x=>el('option',{value:x},x))); s.value=k[i]; }); });
+  t.live(() => { if(v.value==='') return null; let n=+v.value;
+    if(cat.value==='Temperature'){ const c = from.value==='Celsius'?n:from.value==='Fahrenheit'?(n-32)*5/9:n-273.15; n = to.value==='Celsius'?c:to.value==='Fahrenheit'?c*9/5+32:c+273.15; }
+    else n = n*U[cat.value][from.value]/U[cat.value][to.value];
+    return [t.big(nice(n), to.value), el('button',{class:'btn sec', onclick:()=>copy(String(+n.toPrecision(10)))}, 'Copy')]; }, 0);
+ }});
+
+tool('timer', {cat:'calc', name:'Focus Timer', icon:'pdfrotate', desc:'Study timer and stopwatch', kw:'pomodoro stopwatch countdown padhai', isNew:true, empty:' ',
+ run(t){
+  let mode, total, left, base = 0, id;
+  const clock = t.big('25:00', 'Ready'), face = clock.firstChild, lab = clock.lastChild;
+  const fmt = s => { const h = s/3600|0; return (h?h+':':'') + String((s/60|0)%60).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+  const reset = () => { clearInterval(id); id=null; base=0; total = mode.value*60; face.textContent = fmt(total); lab.textContent='Ready'; start.textContent='Start'; };
+  mode = t.seg('', [[25,'Focus 25'],[50,'Focus 50'],[5,'Break 5'],[0,'Stopwatch']], 25, reset);
+  let started;
+  const tick = () => { const run = base + Math.floor((Date.now()-started)/1000); if(!total){ face.textContent = fmt(run); return; }
+    left = Math.max(0,total-run); face.textContent = fmt(left); document.title = fmt(left)+' · One Tool Space';
+    if(!left){ reset(); lab.textContent='Time is up'; try{ const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value=880; o.start(); o.stop(a.currentTime+.6); }catch(e){} navigator.vibrate?.(400); if(mode.value>=25) t.done(); } };
+  const start = t.button('Start', () => { if(id){ clearInterval(id); id=null; base += Math.floor((Date.now()-started)/1000); start.textContent='Resume'; lab.textContent='Paused'; } else { started=Date.now(); id=setInterval(tick,250); start.textContent='Pause'; lab.textContent='Running'; } });
+  t.button('Reset', reset, 'btn sec'); t.show(clock); reset();
+  t.cleanup.push(()=>{ clearInterval(id); document.title='One Tool Space'; });
+ }});
+
+tool('picker', {cat:'calc', name:'Random Picker', icon:'palette', desc:'Pick a winner or roll a number', kw:'random lucky draw dice toss', isNew:true,
+ run(t){
+  const list = t.area('One choice per line', {placeholder:'Leave empty to toss a coin'});
+  t.button('Pick', () => { let a = list.value.split('\n').map(s=>s.trim()).filter(Boolean); const coin = !a.length; if(coin) a=['Heads','Tails'];
+    const r = new Uint32Array(1); crypto.getRandomValues(r); t.show(t.big(a[r[0]%a.length], coin?'Coin toss':`Picked from ${a.length}`)); t.done(); });
+ }});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+const enc = encodeURIComponent;
+const enter = (input, fn) => input.addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); fn(); } });
+
+tool('currency', {cat:'live', name:'Currency Converter', icon:'currency', desc:'Daily reference rates', kw:'dollar rupee exchange rate',
+ run(t){
+  const C = 'INR USD EUR GBP AUD CAD CHF CNY HKD JPY NZD SGD SEK NOK DKK ZAR KRW BRL MXN THB MYR IDR PHP PLN TRY CZK HUF ILS ISK RON'.split(' ');
+  const amt = t.num('Amount', 100), from = t.select('From', C, 'USD'), to = t.select('To', C, 'INR');
+  const cache = {};
+  t.live(async () => { if(amt.value==='') return null; const k = from.value+to.value;
+    if(from.value===to.value) return t.big(amt.value+' '+to.value, 'Same currency');
+    cache[k] ||= await getJSON(`https://api.frankfurter.dev/v1/latest?base=${from.value}&symbols=${to.value}`);
+    const r = cache[k]?.rates?.[to.value]; if(!r){ delete cache[k]; throw new Error('No rate for this pair.'); }
+    return [t.big((amt.value*r).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+to.value, `1 ${from.value} = ${r} ${to.value}`), el('p',{class:'note'}, `European Central Bank reference rate, ${cache[k].date}. Banks charge more.`)]; }, 350);
+ }});
+
+/* one input, one button: the shape of most lookups */
+function lookup(id, meta, label, attrs, valid, fetcher){
+  tool(id, Object.assign({cat:'live', run(t){
+    const q = t.text(label, attrs);
+    const b = t.action('Look up', () => fetcher(t, q.value.trim()), () => valid(q.value.trim()));
+    enter(q, () => { if(!b.disabled) b.click(); });
+    if(t.preset){ q.value = t.preset; t.refresh(); b.click(); }
+  }}, meta));
+}
+lookup('ifsclookup', {name:'IFSC Lookup', icon:'ifsclookup', desc:'Bank branch from IFSC code', kw:'bank branch micr'}, 'IFSC code', {maxLength:11, placeholder:'HDFC0000001'}, v=>/^[a-z]{4}0[a-z0-9]{6}$/i.test(v), async (t,v) => {
+  const j = await getJSON('https://ifsc.razorpay.com/'+enc(v.toUpperCase())); if(!j) throw new Error('No branch has this code.');
+  return t.kv([['Bank',j.BANK],['Branch',j.BRANCH],['Address',j.ADDRESS],['City',j.CITY],['District',j.DISTRICT],['State',j.STATE],['MICR',j.MICR],['NEFT',j.NEFT?'Yes':'No'],['RTGS',j.RTGS?'Yes':'No'],['IMPS',j.IMPS?'Yes':'No'],['UPI',j.UPI?'Yes':'No']]); });
+lookup('pincodelookup', {name:'PIN Code Lookup', icon:'pincodelookup', desc:'Area and district from a PIN', kw:'pincode post office address'}, 'PIN code', {maxLength:6, inputMode:'numeric', placeholder:'110001'}, v=>/^\d{6}$/.test(v), async (t,v) => {
+  const r = (await getJSON('https://api.postalpincode.in/pincode/'+v))?.[0]; if(r?.Status!=='Success') throw new Error('No area found for this PIN.');
+  const f = r.PostOffice[0]; return t.kv([['District',f.District],['State',f.State],['Region',f.Region],['Division',f.Division],['Post offices',r.PostOffice.map(p=>p.Name).join(', ')]], 'PIN '+v); });
+lookup('weatherlookup', {name:'Weather', icon:'weatherlookup', desc:'Current weather and 3 days', kw:'mausam temperature rain'}, 'City', {placeholder:'Patna'}, v=>v.length>1, async (t,v) => {
+  const p = (await getJSON(`https://geocoding-api.open-meteo.com/v1/search?count=1&name=${enc(v)}`))?.results?.[0]; if(!p) throw new Error(`No place called "${v}" was found.`);
+  const w = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=auto`);
+  const c = w.current, code = c.weather_code, sky = code===0?'Clear':code<=2?'Partly cloudy':code===3?'Cloudy':code<50?'Fog':code<60?'Drizzle':code<70?'Rain':code<80?'Snow':code<83?'Showers':code<90?'Snow showers':'Thunderstorm';
+  return [t.big(Math.round(c.temperature_2m)+'°C', `${sky} in ${p.name}, ${p.admin1||p.country}`), t.kv([['Feels like',c.apparent_temperature+'°C'],['Humidity',c.relative_humidity_2m+'%'],['Wind',c.wind_speed_10m+' km/h']]),
+    t.kv(w.daily.time.map((d,i)=>[new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric'}), `${Math.round(w.daily.temperature_2m_min[i])}° to ${Math.round(w.daily.temperature_2m_max[i])}°, rain ${w.daily.precipitation_probability_max[i]??'—'}%`]), 'Forecast')]; });
+lookup('dictionary', {name:'Dictionary', icon:'dictionary', desc:'Meaning, sound and examples', kw:'meaning english word matlab'}, 'English word', {placeholder:'serendipity'}, v=>v.length>0, async (t,v) => {
+  const j = await getJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+enc(v)); if(!Array.isArray(j)) throw new Error(`No meaning found for "${v}". Check the spelling.`);
+  const e = j[0], audio = e.phonetics?.find(p=>p.audio)?.audio;
+  return [t.big(e.word, e.phonetic||''), audio ? el('button',{class:'btn sec', onclick:()=>new Audio(audio).play()}, 'Play pronunciation') : null,
+    ...e.meanings.slice(0,4).map(m => el('div',{class:'card'}, el('b',{}, m.partOfSpeech), el('ol',{}, m.definitions.slice(0,3).map(d=>el('li',{}, d.definition, d.example ? el('p',{class:'note'}, `“${d.example}”`) : null)))))]; });
+
+tool('cryptoprice', {cat:'live', name:'Crypto Prices', icon:'cryptoprice', desc:'Live prices in ₹ and $', kw:'bitcoin ethereum',
+ run(t){
+  const names = {bitcoin:'Bitcoin',ethereum:'Ethereum',tether:'Tether',binancecoin:'BNB',solana:'Solana',ripple:'XRP',dogecoin:'Dogecoin'};
+  const load = () => t.go(async () => { const j = await getJSON(`https://api.coingecko.com/api/v3/simple/price?ids=${Object.keys(names)}&vs_currencies=usd,inr&include_24hr_change=true`);
+    return t.kv(Object.entries(names).filter(([k])=>j[k]).map(([k,n])=>[n, `₹${j[k].inr.toLocaleString('en-IN')}  ($${j[k].usd.toLocaleString()})  ${j[k].usd_24h_change>=0?'▲':'▼'} ${Math.abs(j[k].usd_24h_change||0).toFixed(1)}%`])); });
+  t.button('Refresh prices', load); t.note('From CoinGecko. May lag by a few minutes.'); load();
+ }});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+const nowLocal = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+
+tool('calculator', {cat:'calc', name:'Calculator', icon:'emicalc', glyph:'±', desc:'A clean everyday calculator', kw:'calculate hisab plus minus', isNew:true, empty:' ',
+ run(t){
+  let ex = '';
+  const screen = t.big('0', ''), top = screen.lastChild, main = screen.firstChild;
+  const calc = () => { try{ const s = ex.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100'); if(!/^[\d.+\-*/() ]+$/.test(s)) return null; const v = Function('return ('+s+')')(); return Number.isFinite(v) ? String(+v.toPrecision(12)) : null; }catch(e){ return null; } };
+  const show = () => { main.textContent = ex || '0'; const v = calc(); top.textContent = v!=null && v!==ex ? '= '+v : ''; };
+  const press = k => {
+    if(k==='AC') ex=''; else if(k==='⌫') ex = ex.slice(0,-1);
+    else if(k==='='){ const v = calc(); if(v!=null) ex = v; }
+    else if('÷×−+'.includes(k)){ if(!ex && k!=='−') return; ex = ex.replace(/[÷×−+.]$/,'') + k; }
+    else if(k==='.'){ if(!/\.\d*$/.test(ex)) ex += /\d$/.test(ex)?'.':'0.'; }
+    else ex += k;
+    show();
+  };
+  const keys = el('div',{class:'keys'}, ['AC','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','00','0','.','='].map(k => el('button',{type:'button', class:'÷×−+='.includes(k)?'op':['AC','⌫','%'].includes(k)?'fn':'', onclick:()=>press(k)}, k)));
+  t.input.append(screen, keys); t.out.hidden = true; t.input.parentNode.style.cssText = 'display:block;max-width:420px;margin:0 auto';
+  const key = e => { const m = {'*':'×','/':'÷','-':'−',Enter:'=',Backspace:'⌫',Escape:'AC'}; const k = m[e.key] || e.key; if(/^[\d.+%]$/.test(k) || ['×','÷','−','=','⌫','AC'].includes(k)){ e.preventDefault(); press(k); } };
+  addEventListener('keydown', key); t.cleanup.push(()=>removeEventListener('keydown', key));
+ }});
+
+tool('signature', {cat:'image', name:'Signature Maker', icon:'imgedit', glyph:'✍', desc:'Sign with finger, save for forms', kw:'sign hastakshar ssc form signature', isNew:true, empty:'Your signature preview appears here.',
+ run(t){
+  const c = el('canvas',{class:'pad', width:1200, height:440}), x = c.getContext('2d'); let down, used=false;
+  const ink = t.seg('Ink', [['#111111','Black'],['#0a3fbf','Blue']], '#111111');
+  const bg = t.seg('Background', [['white','White'],['none','Transparent']], 'white');
+  t.add(c);
+  const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); down = at(e); };
+  c.onpointermove = e => { if(!down) return; const p = at(e); x.strokeStyle = ink.value; x.lineWidth = 8; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...down); x.lineTo(...p); x.stroke(); down = p; used = true; };
+  c.onpointerup = c.onpointercancel = () => { down = null; if(used) draw(); };
+  const draw = () => t.go(async () => { const o = canvasOf(600,220), y = o.getContext('2d'); if(bg.value==='white'){ y.fillStyle='#fff'; y.fillRect(0,0,600,220); } y.drawImage(c,0,0,600,220); const type = bg.value==='white'?'image/jpeg':'image/png', blob = await toBlob(o,type,.9); return [t.img(blob), t.download(blob, 'signature.'+(type==='image/jpeg'?'jpg':'png'), `Download (${size(blob.size)})`)]; }, {share:false});
+  bg.addEventListener('change', ()=>used&&draw());
+  t.button('Clear', () => { x.clearRect(0,0,c.width,c.height); used=false; t.show(); }, 'btn sec');
+ }});
+
+tool('imgjoin', {cat:'image', name:'Join Photos', icon:'img2pdf', glyph:'⊞', desc:'Front and back of ID on one image', kw:'combine collage aadhaar id card jodo', isNew:true,
+ run(t){
+  t.drop({accept:'image/*', multiple:true, label:'Choose two or more photos', onchange:()=>t.refresh()});
+  const dir = t.seg('Layout', [['v','One below another'],['h','Side by side']], 'v'), gap = t.range('Space', 0, 80, 20, ' px');
+  t.action('Join photos', async () => {
+    const ims = await Promise.all(t.files.map(loadImage)), v = dir.value==='v', g = +gap.value;
+    const side = Math.min(2000, ...ims.map(i => v?i.naturalWidth:i.naturalHeight));
+    const parts = ims.map(i => { const k = side/(v?i.naturalWidth:i.naturalHeight); return [i, i.naturalWidth*k, i.naturalHeight*k]; });
+    const len = parts.reduce((n,p)=>n+(v?p[2]:p[1]), 0) + g*(parts.length+1);
+    const c = canvasOf(v?side+g*2:len, v?len:side+g*2), x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+    let at = g; for(const [i,w,h] of parts){ x.drawImage(i, v?g:at, v?at:g, w, h); at += (v?h:w)+g; }
+    const blob = await toBlob(c,'image/jpeg',.92); return [t.img(blob), t.download(blob,'joined.jpg')];
+  }, () => t.files.length>1);
+ }});
+
+tool('watermark', {cat:'image', name:'Photo Watermark', icon:'stego', glyph:'©', desc:'Mark ID copies and your photos', kw:'watermark id copy protect', isNew:true,
+ run(t){
+  t.drop({accept:'image/*', label:'Choose a photo', onchange:()=>t.refresh()});
+  const txt = t.text('Watermark text', {placeholder:'Only for SSC verification'}), op = t.range('Strength', 10, 70, 30, '%');
+  t.action('Add watermark', async () => {
+    const i = await loadImage(t.files[0]), c = canvasOf(i.naturalWidth,i.naturalHeight), x = c.getContext('2d'); x.drawImage(i,0,0);
+    const fs = Math.max(14, c.width/24); x.font = `700 ${fs}px sans-serif`; x.fillStyle = `rgba(128,128,128,${op.value/100*1.3})`; x.translate(c.width/2,c.height/2); x.rotate(-Math.PI/6);
+    const step = x.measureText(txt.value).width + fs*2, R = Math.hypot(c.width,c.height)/2;
+    for(let y=-R; y<R; y+=fs*3.4) for(let a=-R; a<R; a+=step) x.fillText(txt.value, a, y);
+    const blob = await toBlob(c,'image/jpeg',.92); return [t.img(blob), t.download(blob, baseName(t.files[0])+'-marked.jpg')];
+  }, () => t.files.length && txt.value.trim());
+ }});
+
+tool('recorder', {cat:'text', name:'Voice Recorder', icon:'dictionary', glyph:'●', desc:'Record and download audio', kw:'record audio mic awaz', isNew:true, private:true,
+ run(t){
+  if(!navigator.mediaDevices || !window.MediaRecorder) return t.note('This browser cannot record audio.');
+  let rec, stream, timer;
+  const stop = () => { if(rec?.state==='recording') rec.stop(); stream?.getTracks().forEach(x=>x.stop()); clearInterval(timer); };
+  const b = t.button('Start recording', async () => {
+    if(rec?.state==='recording'){ stop(); b.textContent='Start recording'; return; }
+    try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ return toast('Allow the microphone to record'); }
+    const parts = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => parts.push(e.data);
+    rec.onstop = () => { if(!t.alive) return; const blob = new Blob(parts,{type:rec.mimeType}), url = URL.createObjectURL(blob); t.cleanup.push(()=>URL.revokeObjectURL(url)); t.show(el('audio',{controls:true, src:url, style:'width:100%'}), t.download(blob, 'recording.'+(blob.type.includes('mp4')?'m4a':'webm'))); };
+    rec.start(); const t0 = Date.now(); b.textContent='Stop';
+    timer = setInterval(()=>t.show(t.big(Math.floor((Date.now()-t0)/1000)+' s','Recording')), 300);
+  });
+  t.cleanup.push(stop);
+ }});
+
+tool('voicetype', {cat:'text', name:'Voice Typing', icon:'dictionary', glyph:'🎙', desc:'Speak Hindi or English, get text', kw:'speech to text bolkar likho', isNew:true, private:true,
+ run(t){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return t.note('Voice typing is not supported in this browser. Try Chrome.');
+  const lang = t.seg('Language', [['hi-IN','हिन्दी'],['en-IN','English']], 'hi-IN'), out = t.area('Text', {rows:8});
+  t.note('Your browser may send the audio to its speech service.');
+  let r; const stop = () => { r?.stop(); r = null; b.textContent='Start speaking'; };
+  const b = t.button('Start speaking', () => { if(r) return stop(); r = new SR(); r.lang = lang.value; r.continuous = true;
+    r.onresult = e => { for(let i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) out.value += e.results[i][0].transcript + ' '; };
+    r.onerror = () => toast('Could not hear you. Check the microphone.'); r.onend = () => { r=null; b.textContent='Start speaking'; }; r.start(); b.textContent='Stop'; });
+  t.button('Copy text', ()=>copy(out.value), 'btn sec'); t.out.hidden = true; t.cleanup.push(stop);
+ }});
+
+tool('todo', {cat:'text', name:'Reminders', icon:'wordcount', glyph:'✓', desc:'A simple to-do list', kw:'todo task list kaam', isNew:true, private:true, empty:'Add your first task.',
+ run(t){
+  const inp = t.text('New task', {placeholder:'Revise percentages'});
+  let items = store.get('ots.todo', []);
+  const draw = () => { store.set('ots.todo', items); t.show(items.length ? el('div',{class:'list-card'}, items.map((x,i) => el('div',{class:'cell todo'}, el('input',{type:'checkbox', checked:x.d, 'aria-label':x.s, onchange:e=>{ x.d=e.target.checked; draw(); }}), el('span',{}, x.s), el('button',{'aria-label':'Delete', onclick:()=>{ items.splice(i,1); draw(); }}, '✕')))) : null); };
+  const add = () => { if(!inp.value.trim()) return; items.unshift({s:inp.value.trim(), d:false}); inp.value=''; draw(); };
+  inp.onkeydown = e => { if(e.key==='Enter') add(); }; t.button('Add', add); draw();
+ }});
+
+tool('countdown', {cat:'calc', name:'Exam Countdown', icon:'agecalc', glyph:'⏳', desc:'Days left for your exam', kw:'exam date ssc din bache', isNew:true, private:true,
+ run(t){
+  const saved = store.get('ots.exam', {}), n = t.text('Exam name', {value:saved.n||'', placeholder:'SSC CGL'}), d = t.text('Exam date', {type:'date', value:saved.d||''});
+  t.live(() => { if(!d.value) return null; store.set('ots.exam', {n:n.value, d:d.value}); const left = Math.round((new Date(d.value) - new Date(nowLocal()))/864e5);
+    return t.big(left>0 ? left+' days' : left===0 ? 'Today' : 'Date passed', left>=0 ? `${n.value||'Your exam'}${left>0?' is coming':''}. ${left>0?Math.floor(left/7)+' weeks to prepare.':'All the best.'}` : 'Pick a new date'); }, 0);
+ }});
+
+tool('splitbill', {cat:'calc', name:'Split Bill', icon:'currency', glyph:'÷', desc:'Share a bill with friends', kw:'bill share tip dost', isNew:true,
+ run(t){
+  const a = t.num('Bill amount (₹)', ''), p = t.num('People', 2, {min:1}), tip = t.seg('Tip', [[0,'None'],[5,'5%'],[10,'10%']], 0);
+  t.live(() => { const n = Math.floor(+p.value); if(!(+a.value>0 && n>0)) return null; const total = a.value*(1+tip.value/100);
+    return [t.big('₹'+(Math.ceil(total/n*100)/100).toLocaleString('en-IN'), 'each'), t.kv([['Total', '₹'+total.toLocaleString('en-IN',{maximumFractionDigits:2})],['People', n]])]; }, 0);
+ }});
+
+tool('numwords', {cat:'calc', name:'Number to Words', icon:'casetext', glyph:'₹', desc:'For cheques and forms', kw:'cheque amount words rupees lakh crore shabdon', isNew:true,
+ run(t){
+  const n = t.text('Amount in rupees (whole number)', {inputMode:'numeric', maxLength:12});
+  const A = ' One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '), B = '  Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+  const two = x => x<20 ? A[x] : B[x/10|0] + (x%10?' '+A[x%10]:'');
+  const words = x => [[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand'],[100,'Hundred']].reduce((acc,[v,name]) => { if(x>=v){ const q = x/v|0; acc.push((q>99?words(q):two(q))+' '+name); x%=v; } return acc; }, []).concat(x?two(x):[]).join(' ');
+  t.live(() => { const s = n.value.replace(/[,\s]/g,''); if(!s) return null; if(!/^\d{1,11}$/.test(s)) throw new Error('Enter digits only, up to 11.');
+    const w = +s ? words(+s) : 'Zero'; return t.textOut(`Rupees ${w} Only`); }, 0);
+ }});
+
+tool('typing', {cat:'text', name:'Typing Test', icon:'casetext', glyph:'⌨', desc:'Check your speed and accuracy', kw:'typing speed wpm ssc chsl', isNew:true,
+ run(t){
+  const S = ['The quick brown fox jumps over the lazy dog near the quiet river bank while the sun sets behind the hills.','Regular practice builds speed, but accuracy matters more than haste in every competitive examination.','Public services depend on careful records, clear writing and officers who check each detail before they sign.'];
+  const text = S[Math.floor(Math.random()*S.length)];
+  t.add(el('div',{class:'card', style:'font-size:18px;line-height:1.6;user-select:none'}, text));
+  const inp = t.area('Type it here', {rows:4}); let t0, done=false; inp.onpaste = e => e.preventDefault();
+  inp.addEventListener('input', () => { if(done) return; t0 ||= Date.now(); const v = inp.value, mins = Math.max(2,(Date.now()-t0)/1000)/60; let ok=0; for(let i=0;i<v.length;i++) if(v[i]===text[i]) ok++;
+    t.show(t.big(Math.round(ok/5/mins)+' WPM', v.length?Math.round(ok/v.length*100)+'% accurate':'')); if(v.length>=text.length){ done=true; inp.readOnly=true; t.done(); } });
+  t.button('Try again', () => { inp.value=''; inp.readOnly=false; done=false; t0=0; t.show(); }, 'btn sec');
+ }});
+
+tool('contrast', {cat:'image', name:'Color Contrast', icon:'colorblind', glyph:'Aa', desc:'Is your text readable?', kw:'contrast accessibility design colour', isNew:true,
+ run(t){
+  const a = t.field('Text color', el('input',{type:'color', value:'#1d1d1f', style:'width:100%;height:48px'})), b = t.field('Background', el('input',{type:'color', value:'#ffffff', style:'width:100%;height:48px'}));
+  const L = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  t.live(() => { const [x,y] = [L(a.value),L(b.value)].sort((m,n)=>n-m), r = (x+.05)/(y+.05);
+    return [el('div',{class:'big', style:`background:${b.value};color:${a.value}`}, el('b',{}, 'Readable?'), 'The quick brown fox'), t.kv([['Ratio', r.toFixed(2)+' : 1'],['Normal text', r>=4.5?'Passes':'Too low'],['Large text', r>=3?'Passes':'Too low']])]; }, 0);
+ }});
+
+tool('worldclock', {cat:'live', name:'World Clock', icon:'weatherlookup', glyph:'◷', desc:'Time in major cities', kw:'time zone samay', isNew:true, empty:' ',
+ run(t){
+  const Z = [['India','Asia/Kolkata'],['London','Europe/London'],['New York','America/New_York'],['San Francisco','America/Los_Angeles'],['Dubai','Asia/Dubai'],['Tokyo','Asia/Tokyo'],['Sydney','Australia/Sydney']];
+  const draw = () => t.show(el('div',{class:'list-card'}, Z.map(([n,z]) => el('div',{class:'cell'}, el('span',{}, el('b',{},n), el('small',{}, new Date().toLocaleDateString('en-IN',{timeZone:z,weekday:'long'}))), el('strong',{style:'font-size:24px;font-weight:500'}, new Date().toLocaleTimeString('en-IN',{timeZone:z,hour:'numeric',minute:'2-digit'}))))));
+  draw(); const id = setInterval(draw, 5000); t.cleanup.push(()=>clearInterval(id));
+ }});
+})();
+</script>
+<script>
+/* Name on first visit and the live activity feed (Firebase REST + streaming, no SDK). */
+'use strict';
+window.Social = (() => {
+  const base = CONFIG.firebaseURL && `${CONFIG.firebaseURL.replace(/\/$/,'')}/${CONFIG.firebasePath}`;
+  /* Only a tool id is stored; the sentence is written here so nobody can inject their own text. */
+  const SAY = {join:'joined One Tool Space', img2pdf:'turned photos into a PDF', pdfmerge:'merged PDFs', pdfpages:'rearranged PDF pages', pdfsplit:'split a PDF', pdfrotate:'rotated a PDF', pdfnumber:'numbered PDF pages', pdf2img:'turned a PDF into images', pdftext:'pulled text out of a PDF', pdf2ppt:'made slides from a PDF', ppt2pdf:'turned slides into a PDF',
+    imgedit:'resized a photo', metadata:'checked a photo for hidden info', qrgen:'made a QR code', qrscan:'scanned a QR code', timer:'finished a focus session', signature:'made a digital signature', typing:'took a typing test', imgjoin:'joined photos',
+    sequencer:'arranged pages in A4 Sequencer', mathglow:'finished a maths test', orbit:'explored a topic in Orbit', postbox:'made a temporary email'};
+  const phrase = t => SAY[t] || (TOOLS[t] && !TOOLS[t].private ? 'used '+TOOLS[t].name : '');
+  /* whole words only, so names like Gandhi are not rejected */
+  const BAD = /\b(fuck\w*|shit|bitch|sex|porn|chutiya|bhosd\w*|madarchod|behenchod|gandu|randi|harami|admin)\b/i;
+  const items = new Map(), views = new Set(), last = {};
+  let state = base ? 'connecting' : 'off';
+  const user = () => store.get('ots.user', null);
+  const clean = s => s.replace(/\s+/g,' ').trim();
+  const nameError = n => !/^[\p{L}\p{M} .'-]{2,20}$/u.test(n) ? 'Use 2 to 20 letters.' : BAD.test(n) ? 'Please choose a different name.' : '';
+
+  async function send(path, method, body){
+    if(!base) return false;
+    try{
+      const r = await fetch(`${base}/${path}.json`, {method, body:JSON.stringify(body), keepalive:true});
+      if(r.status===401 || r.status===403){ state='denied'; render(); }
+      return r.ok ? r.json() : false;
+    }catch(e){ return false; }
+  }
+  async function post(t){
+    const u = user(); if(!u?.name) return;
+    const entry = {n:u.name, t, ts:{'.sv':'timestamp'}};
+    const res = await send('feed', 'POST', entry);
+    if(res?.name){ items.set(res.name, {...entry, ts:Date.now()}); render(); }   // show your own line at once
+  }
+  function activity(t){
+    if(!phrase(t) || TOOLS[t]?.private || Date.now()-(last[t]||0) < 60000) return;
+    last[t] = Date.now(); post(t);
+  }
+  function setName(name){
+    const u = user() || {};
+    u.id ||= (crypto.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');
+    const first = name && u.name !== name;
+    u.name = name; store.set('ots.user', u);
+    if(name) send('users/'+u.id, 'PUT', {name, at:{'.sv':'timestamp'}});
+    if(first) post('join');
+    render();
+  }
+  function askName(after){
+    const input = el('input',{type:'text', maxLength:20, placeholder:'Your first name', autocomplete:'given-name', value:user()?.name||''});
+    const err = el('p',{class:'note', style:'color:var(--bad);min-height:1.4em'});
+    const close = () => { veil.remove(); after && after(); };
+    const ok = () => { const n = clean(input.value), e = nameError(n); if(e){ err.textContent = e; return; } setName(n); close(); toast('Welcome, '+n); };
+    const veil = el('div',{class:'veil', role:'dialog', 'aria-modal':'true', 'aria-label':'Your name'},
+      el('div',{class:'sheet glass', style:'text-align:center'}, el('h2',{}, 'Welcome'),
+        el('p',{}, 'What should we call you? Your name and the tool you use show in the live feed for all visitors. Files and typed text are never included.'),
+        el('div',{class:'field'}, input), err,
+        el('button',{class:'btn', style:'width:100%', onclick:ok}, 'Continue'),
+        el('button',{style:'width:100%;margin-top:14px;color:var(--accent);font-weight:600', onclick:()=>{ setName(''); close(); }}, 'Stay anonymous')));
+    input.onkeydown = e => { if(e.key==='Enter') ok(); };
+    document.body.append(veil); input.focus();
+  }
+
+  const ago = ts => { const m = Math.floor((Date.now()-ts)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'; };
+  const list = () => [...items.values()].filter(x => x && typeof x.n==='string' && !nameError(clean(x.n)) && phrase(x.t) && Date.now()-x.ts < 7*864e5).sort((a,b)=>b.ts-a.ts).slice(0,30);
+  const avatar = n => el('span',{class:'av', style:`background:hsl(${[...n].reduce((a,c)=>a+c.codePointAt(0)*47,0)%360} 65% 48%)`}, [...n][0].toUpperCase());
+  const why = () => state==='denied' ? 'Live feed is blocked by database rules' : state==='off' ? 'Live feed is offline' : state==='connecting' ? 'Connecting…' : 'Live. No activity yet';
+
+  /* a pill that rolls through recent activity */
+  let turn = 0;
+  function island(open){
+    const box = el('button',{type:'button', class:'island', 'aria-label':'Live activity', onclick:open});
+    let shown;
+    box.paint = () => {
+      const l = list(), x = l[turn % Math.max(1, Math.min(l.length,8))];
+      box.classList.toggle('live', state==='live');
+      const key = x ? x.n+x.t+x.ts+ago(x.ts) : state;
+      if(key===shown) return; shown = key;
+      box.replaceChildren(...(x ? [avatar(x.n), el('div',{class:'island-text'}, el('b',{}, x.n), el('span',{}, ` ${phrase(x.t)} · ${ago(x.ts)}`)), el('i',{class:'dot'})]
+        : [el('i',{class:'dot', style:'margin-left:9px'}), el('div',{class:'island-text'}, why())]));
+    };
+    views.add(box); box.paint(); return box;
+  }
+  /* the full list, for the Activity page */
+  function feed(){
+    const box = el('div',{class:'stack'});
+    box.paint = () => {
+      const l = list();
+      box.replaceChildren(
+        state==='denied' ? el('div',{class:'err'}, 'Firebase is refusing access. The site owner needs to publish the database rules from firebase-rules.json.') : '',
+        state==='off' ? el('div',{class:'err'}, 'Could not reach the live feed. Check your internet, then reload.') : '',
+        l.length ? el('div',{class:'list-card'}, l.map(x => el('button',{type:'button', class:'cell', onclick:()=>x.t!=='join' && window.openTool(x.t)}, avatar(x.n), el('span',{}, el('b',{}, x.n), el('small',{}, phrase(x.t))), el('em',{}, ago(x.ts)))))
+          : el('p',{class:'empty'}, state==='live' ? 'Nothing yet. Use any tool and your name appears here first.' : why()));
+    };
+    views.add(box); box.paint(); return box;
+  }
+  function render(){ views.forEach(v => v.isConnected ? v.paint() : views.delete(v)); }
+
+  function connect(){
+    if(!base) return;
+    const url = `${base}/feed.json?orderBy=%22%24key%22&limitToLast=30`;
+    fetch(url).then(r => { if(r.status===401||r.status===403){ state='denied'; render(); } }).catch(()=>{});
+    const es = new EventSource(url);
+    const apply = e => { const {path, data} = JSON.parse(e.data);
+      if(path==='/'){ if(e.type==='put') items.clear(); Object.entries(data||{}).forEach(([k,v]) => items.set(k,v)); }
+      else { const k = path.split('/')[1]; data ? items.set(k, data) : items.delete(k); turn = 0; }
+      while(items.size > 50) items.delete([...items.keys()].sort()[0]);
+      state='live'; render(); };
+    es.addEventListener('put', apply); es.addEventListener('patch', apply);
+    es.addEventListener('cancel', () => { es.close(); state='denied'; render(); });
+    es.onerror = () => { if(state!=='denied') state = es.readyState===2 ? 'off' : 'connecting'; render(); };
+    setInterval(() => { if(!document.hidden){ turn++; render(); } }, 4000);
+  }
+  return {activity, island, feed, askName, setName, user, connect};
+})();
+</script>
+<script>
+'use strict';
+(() => {
+/* ---------- the four studio apps. To add one: drop its .html in apps/ and add a line. ---------- */
+const APPS = [
+  ['sequencer','A4 Sequencer','Photos and PDF pages on A4','a4 print layout page collage','#0a7cff','<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h3v4H8zM13 7h3v4h-3zM8 14h8M8 17h5"/></svg>'],
+  ['mathglow','MathGlow','Tables, squares, roots, fractions','math maths table square cube root fraction ssc ganit pahada quiz','#ff8a00','<svg viewBox="0 0 24 24"><path d="M5 8h6M8 5v6M14 7l5 5M19 7l-5 5M5 17h6M14 16h6M14 19h6"/></svg>'],
+  ['orbit','Orbit','Explore any topic from many sources','search wikipedia research explore news ai','#6a55f0','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/></svg>'],
+  ['postbox','Postbox','A temporary email for sign-ups','temp mail temporary email disposable otp inbox','#12a86b','<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>']
+];
+for(const [id,name,desc,kw,color,svg] of APPS) tool(id, {cat:'apps', app:true, name, desc, kw, color, svg});
+
+const list = Object.values(TOOLS);
+const HUE = {apps:'#0a7cff', pdf:'#f0453a', image:'#a24bd6', text:'#5856d6', secure:'#23a55a', calc:'#f58a07', live:'#0a7cff'};
+const icon = t => { const n = el('span',{class:'ic', 'aria-hidden':'true', html: t.glyph ? '' : t.svg || ICONS[t.icon] || ICONS.favicon}); if(t.glyph){ n.textContent = t.glyph; n.style.fontSize = '22px'; } n.style.setProperty('--c', t.color || HUE[t.cat]); return n; };
+const NAV = {
+  home:['Tools','<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'],
+  search:['Search','<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'],
+  activity:['Live','<path d="M3 12h4l3 8 4-16 3 8h4"/>'],
+  support:['Support','<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>']
+};
+const glyph = k => el('span',{style:'display:grid', html:`<svg viewBox="0 0 24 24" width="20" height="20">${NAV[k][1]}</svg>`});
+const pins = () => store.get('ots.pins', store.get('ots_favorites', [])).filter(k=>TOOLS[k]);
+const recents = () => store.get('ots.recent', store.get('ots_recents', [])).filter(k=>TOOLS[k]);
+const togglePin = id => { const p = pins(), on = p.includes(id); store.set('ots.pins', on ? p.filter(x=>x!==id) : p.concat(id)); toast(on?'Unpinned':'Pinned'); return !on; };
+
+const desk = matchMedia('(min-width: 900px)');
+const root = $('#root');
+let homeBox, toolBox, page='home', current=null, filter='all', pending=null, scrollAt=0, depth=0, hero=null;
+
+const sysDark = matchMedia('(prefers-color-scheme: dark)');
+const applyTheme = () => document.documentElement.dataset.theme = store.get('ots.theme', null) || (sysDark.matches?'dark':'light');
+const flipTheme = () => { store.set('ots.theme', document.documentElement.dataset.theme==='dark'?'light':'dark'); applyTheme(); };
+sysDark.addEventListener('change', applyTheme); applyTheme();
+
+/* ---------- search ---------- */
+const STOP = new Set('se ka ki ke ko me mein karna karo kare kar hai to the a an of in my mera mujhe chahiye wala do i want how'.split(' '));
+const SYN = {photo:'image photos', image:'photo', jodo:'merge join', chota:'compress resize', email:'mail', paisa:'currency', hisab:'calculator'};
+const index = list.map(t => ({t, name:t.name.toLowerCase(), all:`${t.name} ${t.desc} ${t.kw||''} ${CATS[t.cat].name}`.toLowerCase()}));
+function find(q){
+  const words = q.toLowerCase().split(/\s+/).filter(w => w && !STOP.has(w));
+  if(!words.length) return [...new Set([...pins(), ...recents(), ...list.map(t=>t.id)])].map(id=>TOOLS[id]);
+  return index.map(x => { let score=0, hit=0;
+    for(const w of words){ const s = Math.max(...[w, ...(SYN[w]?.split(' ')||[])].map(a => x.name.startsWith(a)?12 : x.name.includes(a)?8 : (' '+x.all).includes(' '+a)?5 : x.all.includes(a)?2 : 0)); if(s){ hit++; score+=s; } }
+    if(!hit){ let i=0; const flat = words.join(''); for(const ch of x.name) if(ch===flat[i]) i++; if(flat.length>2 && i===flat.length){ hit=1; score=1; } }
+    return {t:x.t, score:score+hit*20}; }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.t);
+}
+function smart(q){
+  const s = q.trim(), res = [], go = (label, id, preset) => res.push({label, t:TOOLS[id], preset});
+  if(/^[a-z]{4}0[a-z0-9]{6}$/i.test(s)) go('Find this bank branch','ifsclookup',s.toUpperCase());
+  if(/^\d{6}$/.test(s)) go('Look up this PIN code','pincodelookup',s);
+  if(/^[[{]/.test(s)) go('Format this JSON','jsonfmt',s);
+  if(/^(https?:\/\/|www\.)\S+$/i.test(s)) go('Make a QR code for this link','qrgen',s);
+  const pc = s.match(/^([\d.]+)\s*%\s*(?:of\s+)?([\d.]+)$/i);
+  const expr = pc ? `${pc[1]}/100*${pc[2]}` : s.replace(/[x×]/g,'*').replace(/÷/g,'/').replace(/,/g,'').replace(/\^/g,'**');
+  if(/^[\d\s.+\-*/()]+$/.test(expr) && /\d\s*\)*\s*[+\-*/]/.test(expr)){ try{ const v = Function('"use strict";return ('+expr+')')(); if(Number.isFinite(v)) res.push({answer:String(+v.toPrecision(12))}); }catch(e){} }
+  return res;
+}
+function openSearch(){
+  if($('.search-veil')) return;
+  const input = el('input',{type:'search', placeholder:'Search a tool, or paste something', autocomplete:'off', 'aria-label':'Search tools', enterKeyHint:'go'});
+  const box = el('div',{class:'list', role:'listbox'});
+  let rows=[], sel=0;
+  const close = () => veil.remove();
+  const mark = () => rows.forEach((r,i)=>{ r.setAttribute('aria-selected', String(i===sel)); if(i===sel) r.scrollIntoView({block:'nearest'}); });
+  const row = (ic,title,sub,fn) => el('button',{type:'button', class:'result-row', role:'option', onclick:fn}, ic, el('span',{}, el('b',{},title), el('small',{},sub)));
+  const draw = () => { const q = input.value;
+    rows = [...smart(q).map(s => s.answer!=null ? row(el('span',{class:'ic'},'='), s.answer, 'Tap to copy the answer', ()=>copy(s.answer)) : row(icon(s.t), s.label, s.t.name, ()=>{ close(); openTool(s.t.id,{preset:s.preset}); })),
+      ...find(q).map(t => row(icon(t), t.name, t.desc, ()=>{ close(); openTool(t.id); }))];
+    box.replaceChildren(...(rows.length?rows:[el('p',{class:'empty'},'No tool matches that. Try "pdf" or "photo".')])); sel=0; mark(); };
+  input.oninput = draw;
+  input.onkeydown = e => { if(e.key==='ArrowDown'){ e.preventDefault(); sel=Math.min(sel+1,rows.length-1); mark(); } else if(e.key==='ArrowUp'){ e.preventDefault(); sel=Math.max(sel-1,0); mark(); } else if(e.key==='Enter'){ e.preventDefault(); rows[sel]?.click(); } else if(e.key==='Escape') close(); };
+  const veil = el('div',{class:'veil search-veil', onclick:e=>{ if(e.target===veil) close(); }},
+    el('div',{class:'search-box'+(desk.matches?' glass':'')}, el('div',{class:'bar', style:'display:flex;gap:10px;align-items:center'}, input, el('button',{type:'button', style:'color:var(--accent);font-weight:600;padding:0 6px', onclick:close}, desk.matches?'Esc':'Cancel')), box));
+  document.body.append(veil); draw(); input.focus();
+}
+
+/* ---------- pages ---------- */
+function longPress(n, fn){
+  let timer, fired;
+  n.addEventListener('pointerdown', ()=>{ fired=false; timer=setTimeout(()=>{ fired=true; navigator.vibrate?.(15); fn(); }, 500); });
+  ['pointerup','pointerleave','pointercancel'].forEach(e=>n.addEventListener(e, ()=>clearTimeout(timer)));
+  n.addEventListener('contextmenu', e=>{ e.preventDefault(); if(!fired){ clearTimeout(timer); fired=true; fn(); } });
+  n.addEventListener('click', e=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired=false; } }, true);
+}
+const catEntries = () => Object.entries(CATS).map(([k,c]) => [k, c, list.filter(t=>t.cat===k)]);
+function appButton(t){
+  const star = desk.matches ? el('em',{class:pins().includes(t.id)?'on':'', title:'Pin', onclick:e=>{ e.stopPropagation(); togglePin(t.id); render(); }}, '★') : null;
+  const b = el('button',{type:'button', class:'app', title:t.desc, onclick:()=>{ hero=$('.ic',b); openTool(t.id); }}, icon(t), el('span',{}, t.name), star);
+  if(!desk.matches) longPress(b, ()=>{ togglePin(t.id); render(); });
+  return b;
+}
+const feature = t => { const b = el('button',{type:'button', class:'feature', onclick:()=>openTool(t.id), html:t.svg}); b.style.setProperty('--c', t.color); b.append(el('b',{},t.name), el('small',{},t.desc)); return b; };
+const greeting = () => { const h = new Date().getHours(), n = Social.user()?.name; return (h<12?'Good morning':h<17?'Good afternoon':'Good evening') + (n?', '+n:''); };
+const dateLine = () => new Date().toLocaleDateString('en-IN',{weekday:'long', day:'numeric', month:'long'});
+const section = (title, ts) => [el('h2',{class:'sec-title'}, title), el('div',{class:'grid'}, ts.map(appButton))];
+
+function homePage(){
+  const apps = list.filter(t=>t.app), quick = [...new Set([...pins(), ...recents()])].slice(0,10).map(id=>TOOLS[id]);
+  const groups = catEntries().filter(([k]) => k!=='apps' && (filter==='all'||filter===k)).flatMap(([k,c,ts]) => section(c.name, ts));
+  const top = desk.matches
+    ? [el('p',{class:'date'}, dateLine()), el('h1',{class:'greet'}, filter==='all'?greeting():CATS[filter].name)]
+    : [el('header',{class:'top'}, el('div',{class:'island-wrap'}, Social.island(()=>go('activity'))), el('p',{class:'date'}, dateLine()), el('h1',{}, greeting()))];
+  const featured = filter==='all'||filter==='apps' ? el('div',{class:'features'}, apps.map(feature)) : '';
+  return [...top, featured,
+    quick.length && filter==='all' ? [el('h2',{class:'sec-title'}, 'Jump back in'), desk.matches ? el('div',{class:'grid'}, quick.map(appButton)) : el('div',{class:'quick'}, quick.map(appButton))] : '',
+    ...groups].flat();
+}
+const activityPage = () => [el('div',{class:'narrow'}, el('h1',{class:'sec-title', style:'font-size:34px;margin-top:calc(22px + env(safe-area-inset-top,0px))'}, 'Live activity'), el('p',{class:'note', style:'margin-bottom:14px'}, 'What people are doing on One Tool Space right now.'), Social.feed())];
+function supportPage(){
+  const cell = (color, g, title, sub, fn) => el('button',{type:'button', class:'cell', onclick:fn}, (()=>{ const i = el('span',{class:'ic'}, g); i.style.setProperty('--c',color); return i; })(), el('span',{}, el('b',{},title), el('small',{},sub)), el('em',{}, '›'));
+  const open = u => window.open(u, '_blank', 'noopener');
+  const share = async () => { const d = {title:'One Tool Space', text:'All the tools you need in one place', url:location.href.split('#')[0]}; if(navigator.share){ try{ await navigator.share(d); }catch(e){} } else copy(d.url); };
+  return [el('div',{class:'narrow', style:'padding-top:calc(20px + env(safe-area-inset-top,0px))'},
+    el('div',{class:'hero-card'}, el('span',{class:'heart'}, '❤️'), el('h2',{}, 'Keep it free'), el('p',{}, `${list.length} tools, no ads. Your support renews the domain and pays for new tools.`),
+      el('a',{class:'btn', href:CONFIG.support, target:'_blank', rel:'noopener'}, 'Support with Razorpay')),
+    el('h2',{class:'sec-title'}, 'Creator'),
+    el('div',{class:'list-card'},
+      cell('#e1306c','@','@'+CONFIG.creator,'Follow on Instagram, request a tool', ()=>open(CONFIG.instagram)),
+      cell('#0a7cff','↗','Share with a friend','Free help counts too', share)),
+    el('h2',{class:'sec-title'}, 'Settings'),
+    el('div',{class:'list-card'},
+      cell('#23a55a','☺', Social.user()?.name || 'Anonymous', 'Change your name', ()=>Social.askName(render)),
+      cell('#5856d6','◐','Appearance','Switch light or dark', flipTheme)),
+    el('h2',{class:'sec-title'}, 'Privacy'),
+    el('div',{class:'card'}, el('p',{class:'note'}, 'File tools work inside your browser and do not upload your files. Live lookups and studio apps such as Orbit and Postbox talk to online services. If you give a name, it is saved in Firebase, and your name with the tool used appears in the public live feed.')))];
+}
+
+function render(){
+  homeBox.replaceChildren(...(page==='activity' ? activityPage() : page==='support' ? supportPage() : homePage()));
+  if(desk.matches) sidebar(); else tabbar();
+}
+function tabbar(){
+  $('.tabbar')?.remove();
+  if(current) return;
+  root.append(el('nav',{class:'tabbar glass'}, Object.entries(NAV).map(([k,[name]]) => el('button',{type:'button', 'aria-current':String(page===k), onclick:()=> k==='search' ? openSearch() : go(k)}, glyph(k), name))));
+}
+function sidebar(){
+  const aside = $('aside'); if(!aside) return;
+  const link = (on, ic, name, fn, n) => el('button',{type:'button', class:'nl', 'aria-current':String(on), onclick:fn}, ic, name, n!=null?el('small',{},n):null);
+  const tile = (color, g) => { const i = el('span',{class:'ic', html:`<svg viewBox="0 0 24 24">${NAV[g][1]}</svg>`}); i.style.setProperty('--c',color); return i; };
+  const dot = c => { const i = el('span',{class:'ic'}); i.style.cssText = `--c:${c};width:11px;height:11px;margin:0 6px`; return i; };
+  const show = k => () => { filter=k; if(page!=='home'||current) go('home'); else { render(); } window.scrollTo(0,0); };
+  const p = pins();
+  aside.replaceChildren(...[
+    el('button',{type:'button', class:'brand', onclick:show('all')}, 'One Tool Space'),
+    link(!current&&page==='home'&&filter==='all', tile('#0a7cff','home'), 'All tools', show('all'), list.length),
+    link(!current&&page==='activity', tile('#23a55a','activity'), 'Live activity', ()=>go('activity')),
+    link(!current&&page==='support', tile('#ff375f','support'), 'Support and settings', ()=>go('support')),
+    el('h4',{}, 'Categories'),
+    ...catEntries().map(([k,c,ts]) => link(!current&&page==='home'&&filter===k, dot(HUE[k]), c.name, show(k), ts.length)),
+    p.length ? el('h4',{}, 'Pinned') : null,
+    ...p.map(id => link(current===id, icon(TOOLS[id]), TOOLS[id].name, ()=>openTool(id)))].filter(Boolean));
+}
+
+function layout(){
+  document.documentElement.dataset.ui = desk.matches ? 'desk' : 'phone';
+  homeBox ||= el('div',{id:'home'}); toolBox ||= el('div',{id:'tool'});
+  if(desk.matches){
+    const main = el('main',{}, el('div',{class:'bar-top'}, el('span'), Social.island(()=>go('activity')), el('button',{type:'button', class:'search-btn glass', onclick:openSearch}, glyph('search'), 'Search', el('kbd',{}, navigator.platform.startsWith('Mac')?'⌘K':'Ctrl K'))), homeBox, toolBox);
+    root.replaceChildren(el('aside',{class:'glass'}), main);
+  } else root.replaceChildren(homeBox, toolBox);
+}
+
+/* ---------- routing ---------- */
+function navigate(hash){ if(location.hash===hash) return route(); depth++; location.hash = hash; }
+window.openTool = (id, extra) => { if(!TOOLS[id]) return; if(!current && page==='home') scrollAt = scrollY; pending = extra||null; navigate('#/'+id); };
+function go(p){ scrollAt = 0; if(p==='home'){ depth=0; history.pushState('', '', location.pathname+location.search); route(); } else navigate('#/'+p); }
+const back = () => { if(depth>0) history.back(); else go('home'); };
+
+let live;
+function closeTool(){ if(live){ live.alive=false; live.cleanup.forEach(f=>f()); live=null; } toolBox.replaceChildren(); $('.appview')?.remove(); document.body.style.overflow=''; }
+/* cross-fade between screens; the tapped icon grows into the tool header */
+function route(){
+  const from = hero; hero = null;
+  if(!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return paint();
+  if(from) from.style.viewTransitionName = 'hero';
+  const vt = document.startViewTransition(() => { if(from) from.style.viewTransitionName=''; paint(); const to = from && $('.tool-head .ic'); if(to) to.style.viewTransitionName='hero'; });
+  vt.finished.finally(() => { const to = $('.tool-head .ic'); if(to) to.style.viewTransitionName=''; });
+  vt.ready.catch(()=>{});
+}
+function paint(){
+  const id = decodeURIComponent(location.hash.replace(/^#\//,''));
+  $('.search-veil')?.remove(); closeTool();
+  const def = TOOLS[id];
+  current = def ? id : null;
+  if(!def) page = ['activity','support'].includes(id) ? id : 'home';
+  homeBox.hidden = !!def && !def.app;
+  if(!def){ if(page==='home' && !id) depth=0; render(); window.scrollTo(0, page==='home'?scrollAt:0); document.title='One Tool Space'; return; }
+  store.set('ots.recent', [id, ...recents().filter(x=>x!==id)].slice(0,8));
+  document.title = def.name+' · One Tool Space';
+  if(desk.matches) sidebar(); else tabbar();
+  if(def.app){
+    document.body.append(el('div',{class:'appview'}, el('div',{class:'appbar glass'}, el('button',{class:'btn sec sm', onclick:back}, '‹ Tools'), el('b',{}, def.name), el('a',{class:'btn sec sm', href:`${id}.html`, target:'_blank', rel:'noopener'}, 'Full page')),
+      el('div',{class:'wrap'}, el('iframe',{class:'appframe', src:`${id}.html`, title:def.name, allow:'clipboard-read; clipboard-write; fullscreen'}))));
+    document.body.style.overflow='hidden'; return;
+  }
+  const pin = el('button',{type:'button', class:'pin'+(pins().includes(id)?' on':''), 'aria-label':'Pin this tool', onclick:()=>{ pin.classList.toggle('on', togglePin(id)); desk.matches && sidebar(); }}, '★');
+  const body = el('div');
+  toolBox.replaceChildren(el('div',{class:'nav'}, el('button',{type:'button', class:'glass', onclick:back}, '‹ Back'), el('button',{type:'button', class:'glass', onclick:openSearch}, 'Search')),
+    el('div',{class:'tool-head'}, icon(def), el('div',{}, el('h1',{}, def.name), el('p',{}, def.desc)), pin), body);
+  window.scrollTo(0,0);
+  const t = live = kit(def, body); t.preset = pending?.preset;
+  try{ def.run(t); }catch(e){ console.error(e); t.show(el('div',{class:'err'}, 'This tool could not start: '+e.message)); }
+  if(pending?.files && t.addFiles) t.addFiles(pending.files);
+  if(pending?.preset && !['ifsclookup','pincodelookup'].includes(id)){ const f = $('textarea', t.input); if(f){ f.value = pending.preset; f.dispatchEvent(new Event('input',{bubbles:true})); } }
+  pending = null;
+}
+addEventListener('hashchange', route);
+addEventListener('popstate', () => { if(depth>0) depth--; });
+addEventListener('message', e => { const f = $('.appframe'); if(f && e.source===f.contentWindow && e.data?.ots==='done') Social.activity(current); });
+
+/* ---------- drop or paste a file anywhere ---------- */
+const TAKES = f => { const n = f.name.toLowerCase();
+  if(n.endsWith('.pdf')) return ['pdfpages','pdfmerge','pdfsplit','pdfrotate','pdfnumber','pdf2img','pdftext','pdf2ppt','filecrypt','hashcheck'];
+  if(n.endsWith('.pptx')) return ['ppt2pdf','filecrypt','hashcheck'];
+  if(n.endsWith('.enc')) return ['filecrypt'];
+  if(n.endsWith('.txt')) return ['wordcount','filecrypt','hashcheck'];
+  if(f.type.startsWith('image/')) return ['imgedit','img2pdf','imgjoin','watermark','metadata','qrscan','palette','favicon','imgb64','colorblind','stego','ela', ...(f.type==='image/jpeg'?['jpegquality']:[]),'filecrypt','hashcheck'];
+  return ['filecrypt','hashcheck']; };
+function incoming(files){
+  if(live?.addFiles){ live.addFiles(files); return; }
+  if(current) return;
+  const veil = el('div',{class:'veil', onclick:e=>{ if(e.target===veil) veil.remove(); }}, el('div',{class:'sheet glass', role:'dialog'},
+    el('h2',{}, files.length>1?`${files.length} files`:files[0].name), el('p',{}, 'What do you want to do?'),
+    TAKES(files[0]).map(id => el('button',{type:'button', class:'result-row', onclick:()=>{ veil.remove(); openTool(id,{files}); }}, icon(TOOLS[id]), el('span',{}, el('b',{},TOOLS[id].name), el('small',{},TOOLS[id].desc))))));
+  document.body.append(veil);
+}
+let dragN=0, dragVeil;
+const hasFiles = e => [...(e.dataTransfer?.types||[])].includes('Files');
+const endDrag = () => { dragN=0; dragVeil?.remove(); dragVeil=null; };
+addEventListener('dragenter', e => { if(!hasFiles(e)) return; dragN++; if(!dragVeil){ dragVeil = el('div',{class:'dragveil glass'}, 'Drop your file'); document.body.append(dragVeil); } });
+addEventListener('dragleave', e => { if(hasFiles(e) && --dragN<=0) endDrag(); });
+addEventListener('dragover', e => { if(hasFiles(e)) e.preventDefault(); });
+addEventListener('drop', e => { if(!hasFiles(e)) return; e.preventDefault(); endDrag(); if(e.dataTransfer.files.length) incoming([...e.dataTransfer.files]); });
+document.addEventListener('drop', endDrag, true);
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files||[])]; if(f.length){ e.preventDefault(); incoming(f); } });
+addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openSearch(); }
+  else if(e.key==='/' && !typing){ e.preventDefault(); openSearch(); }
+  else if(e.key==='Escape') $('.veil:last-of-type')?.remove();
+});
+
+desk.addEventListener('change', () => { layout(); paint(); });
+layout(); paint();
+Social.connect();
+if(!Social.user()) Social.askName(render);
+})();
+</script>
+</body>
+</html>
